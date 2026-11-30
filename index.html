@@ -40,6 +40,10 @@ h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 .viewer{margin-bottom:56px}
 .viewer .map{height:440px;background:var(--panel);position:relative;z-index:0}
 .viewer .leaflet-container{font:inherit}
+.qgz-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.qgz-tools label{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.qgz-tools input{position:absolute;inline-size:1px;block-size:1px;opacity:0}
+#qgz-status{color:var(--muted);font-size:14px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 0 0;font-size:14px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{width:14px;height:14px;display:inline-block}
@@ -127,8 +131,15 @@ nav a.on{color:var(--text)}
 <div>
 <p class="sub">Interactive</p>
 <p class="note">Drag to pan, use + / − or pinch to zoom. Click a shape for details.</p>
+<div class="qgz-tools">
+<label for="qgz-upload">Open QGIS project (.qgz)</label>
+<input id="qgz-upload" type="file" accept=".qgz,application/zip">
+<span id="qgz-status">Uploads stay in your browser.</span>
+</div>
 <!-- INTERACTIVE MAPS (all have the OpenStreetMap basemap).
      To add a layer: put the .geojson (EPSG:4326) in data/ and list it in data-geojson.
+     QGZ projects can also be opened with the button above when their archive includes
+     GeoJSON vector data. External raster or memory layers cannot be read in a browser.
      Several layers on one map: data-geojson="data/a.geojson, data/b.geojson"
      Optional layer names for the toggle box: data-names="Coastline, Reefs"
      New map: copy a whole <div class="viewer"> block. -->
@@ -173,6 +184,7 @@ nav a.on{color:var(--text)}
 <div id="lb"><img alt=""></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const lb=document.getElementById('lb');
 lb.onclick=()=>lb.style.display='none';
@@ -228,6 +240,49 @@ document.querySelectorAll('.viewer[data-geojson]').forEach(v=>{
     renderViewer(v,ok);
     if(miss.length)v.querySelector('.cap span').textContent='Missing · '+miss.join(', ');
   });
+});
+
+const qgzInput=document.getElementById('qgz-upload');
+const qgzStatus=document.getElementById('qgz-status');
+qgzInput?.addEventListener('change',async()=>{
+  const file=qgzInput.files?.[0];
+  if(!file)return;
+  qgzStatus.textContent='Reading '+file.name+'...';
+  try{
+    if(!window.JSZip)throw new Error('ZIP reader could not be loaded');
+    const zip=await JSZip.loadAsync(file);
+    const geoEntries=Object.keys(zip.files).filter(path=>{
+      const name=path.toLowerCase();
+      return !zip.files[path].dir&&(/\.geojson$/.test(name)||/\.json$/.test(name));
+    });
+    if(!geoEntries.length){
+      qgzStatus.textContent='No embedded GeoJSON found. Export vector layers from QGIS as GeoJSON (EPSG:4326).';
+      return;
+    }
+    const layers=[];
+    for(const path of geoEntries){
+      try{
+        const text=await zip.files[path].async('string');
+        const geo=JSON.parse(text);
+        if(feats(geo).length)layers.push({name:pretty(path),geo});
+      }catch{}
+    }
+    if(!layers.length){
+      qgzStatus.textContent='The embedded GeoJSON files did not contain readable features.';
+      return;
+    }
+    const existing=document.querySelector('.viewer[data-uploaded-qgz]');
+    if(existing)existing.remove();
+    const viewer=document.createElement('div');
+    viewer.className='viewer';
+    viewer.dataset.uploadedQgz='';
+    viewer.innerHTML='<div class="cap"><b>'+esc(file.name.replace(/\.qgz$/i,''))+'</b><span>QGZ upload</span></div>';
+    document.querySelector('.qgz-tools').after(viewer);
+    renderViewer(viewer,layers);
+    qgzStatus.textContent='Opened '+layers.length+' embedded vector layer'+(layers.length===1?'':'s')+'.';
+  }catch(error){
+    qgzStatus.textContent='Could not open this QGZ: '+esc(error.message||'unknown error');
+  }
 });
 
 document.documentElement.classList.add('js');
