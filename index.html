@@ -143,7 +143,7 @@ nav a.on{color:var(--text)}
      Several layers on one map: data-geojson="data/a.geojson, data/b.geojson"
      Optional layer names for the toggle box: data-names="Coastline, Reefs"
      New map: copy a whole <div class="viewer"> block. -->
-<div class="viewer" data-geojson="data/map-1.geojson">
+<div class="viewer" data-geojson="data/map-1.geojson" data-center="-20.25,57.55" data-zoom="10">
 <div class="cap"><b>Map title 1</b><span>GeoJSON</span></div>
 </div>
 <div class="viewer" data-geojson="data/map-2.geojson">
@@ -190,6 +190,7 @@ const lb=document.getElementById('lb');
 lb.onclick=()=>lb.style.display='none';
 
 const PALETTE=['#2b6f8e','#6aa84f','#e0b341','#c4663a','#8d6bb3','#4aa6a0','#b5b5a8','#9c3d54'];
+const RAMP=['#fff7bc','#fee391','#fec44f','#fe9929','#ec7014','#cc4c02','#8c2d04'];
 // Colour by the "class" field (also accepts CLASS, Class, value, DN)
 const classOf=p=>p?(p.class??p.CLASS??p.Class??p.value??p.VALUE??p.DN):undefined;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -199,7 +200,10 @@ const MAURITIUS=[-20.25,57.55];
 
 function renderViewer(v,layers){
   const el=document.createElement('div');el.className='map';v.prepend(el);
-  const map=L.map(el,{scrollWheelZoom:false}).setView(MAURITIUS,9);
+  const center=(v.dataset.center||'').split(',').map(Number);
+  const hasCenter=center.length===2&&center.every(Number.isFinite);
+  const zoom=Number(v.dataset.zoom);
+  const map=L.map(el,{scrollWheelZoom:false,preferCanvas:true}).setView(hasCenter?center:MAURITIUS,Number.isFinite(zoom)?zoom:9);
   // BASEMAP: change this URL to use a different background (see notes)
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
@@ -207,25 +211,44 @@ function renderViewer(v,layers){
   map.on('click',()=>map.scrollWheelZoom.enable());
   el.addEventListener('mouseleave',()=>map.scrollWheelZoom.disable());
 
-  const vals=[...new Set(layers.flatMap(l=>feats(l.geo).map(f=>classOf(f.properties))).filter(x=>x!==undefined&&x!==null))]
-    .sort((a,b)=>isNaN(a)||isNaN(b)?String(a).localeCompare(String(b)):a-b);
-  const col={};vals.forEach((x,i)=>col[x]=PALETTE[i%PALETTE.length]);
+  const values=layers.flatMap(l=>feats(l.geo).map(f=>classOf(f.properties)).filter(x=>x!==undefined&&x!==null));
+  const distinct=new Set();
+  for(const value of values){distinct.add(value);if(distinct.size>PALETTE.length)break}
+  const numeric=values.length>PALETTE.length&&distinct.size>PALETTE.length&&values.every(Number.isFinite);
+  let colorFor,legendItems;
+  if(numeric){
+    const sorted=values.slice().sort((a,b)=>a-b),min=sorted[0],max=sorted[sorted.length-1];
+    const breaks=RAMP.slice(0,-1).map((_,i)=>sorted[Math.floor((sorted.length-1)*(i+1)/RAMP.length)]);
+    colorFor=value=>{
+      let index=breaks.findIndex(edge=>value<=edge);
+      if(index<0)index=RAMP.length-1;
+      return RAMP[index];
+    };
+    const fmt=value=>Number(value.toPrecision(3)).toString();
+    legendItems=RAMP.map((color,i)=>({color,label:fmt(i?breaks[i-1]:min)+' – '+fmt(i<breaks.length?breaks[i]:max)}));
+  }else{
+    const vals=[...new Set(values)].sort((a,b)=>isNaN(a)||isNaN(b)?String(a).localeCompare(String(b)):a-b);
+    const colors=new Map(vals.map((value,i)=>[value,PALETTE[i%PALETTE.length]]));
+    colorFor=value=>colors.get(value);
+    legendItems=vals.map(value=>({color:colors.get(value),label:String(value)}));
+  }
 
   const group=L.featureGroup().addTo(map),overlays={};
   layers.forEach(l=>{
+    const popupEnabled=feats(l.geo).length<=10000;
     const lyr=L.geoJSON(l.geo,{
-      style:f=>{const c=col[classOf(f.properties)];return{color:'#111',weight:1.2,fillColor:c||'#111',fillOpacity:c?.75:.15}},
-      pointToLayer:(f,ll)=>{const c=col[classOf(f.properties)];return L.circleMarker(ll,{radius:6,color:'#111',weight:1,fillColor:c||'#111',fillOpacity:.9})},
-      onEachFeature:(f,x)=>{const p=f.properties;
-        if(p&&Object.keys(p).length)x.bindPopup(Object.entries(p).slice(0,12).map(([k,val])=>'<b>'+esc(k)+'</b>: '+esc(val)).join('<br>'))}
+      style:f=>{const c=colorFor(classOf(f.properties));return{color:numeric?(c||'#111'):'#111',weight:numeric?.15:1.2,fillColor:c||'#111',fillOpacity:c?.8:.15}},
+      pointToLayer:(f,ll)=>{const c=colorFor(classOf(f.properties));return L.circleMarker(ll,{radius:6,color:'#111',weight:1,fillColor:c||'#111',fillOpacity:.9})},
+      onEachFeature:popupEnabled?(f,x)=>{const p=f.properties;
+        if(p&&Object.keys(p).length)x.bindPopup(Object.entries(p).slice(0,12).map(([k,val])=>'<b>'+esc(k)+'</b>: '+esc(val)).join('<br>'))}:undefined
     }).addTo(group);
     overlays[l.name]=lyr;
   });
   if(layers.length>1)L.control.layers(null,overlays,{collapsed:false}).addTo(map);
-  const b=group.getBounds();if(b.isValid())map.fitBounds(b,{padding:[24,24],maxZoom:14});
+  const b=group.getBounds();if(b.isValid()&&!hasCenter)map.fitBounds(b,{padding:[24,24],maxZoom:14});
 
-  if(vals.length){const lg=document.createElement('div');lg.className='legend';
-    lg.innerHTML=vals.map(x=>'<span><i style="background:'+col[x]+'"></i>'+esc(x)+'</span>').join('');
+  if(legendItems.length){const lg=document.createElement('div');lg.className='legend';
+    lg.innerHTML=legendItems.map(x=>'<span><i style="background:'+x.color+'"></i>'+esc(x.label)+'</span>').join('');
     v.querySelector('.cap').before(lg)}
 }
 
