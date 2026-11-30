@@ -143,10 +143,11 @@ nav a.on{color:var(--text)}
      Several layers on one map: data-geojson="data/a.geojson, data/b.geojson"
      Optional layer names for the toggle box: data-names="Coastline, Reefs"
      New map: copy a whole <div class="viewer"> block. -->
-<div class="viewer" data-geojson="data/map-1.geojson" data-center="-20.25,57.55" data-zoom="10">
+<div class="viewer" data-geojson="data/map-1.geojson" data-center="-20.25,57.55" data-zoom="11">
 <div class="cap"><b>Map title 1</b><span>GeoJSON</span></div>
 </div>
-<div class="viewer" data-geojson="data/map-2.geojson">
+<p class="note"><b>Map 1 key:</b> Colors show estimated population per 100 m cell. Pale yellow means fewer people; dark brown means more.</p>
+<div class="viewer" data-geojson="data/map-2.geojson" data-view="world">
 <div class="cap"><b>Map title 2</b><span>GeoJSON</span></div>
 </div>
 <div class="viewer" data-geojson="data/landcover.geojson">
@@ -202,6 +203,7 @@ function renderViewer(v,layers){
   const el=document.createElement('div');el.className='map';v.prepend(el);
   const center=(v.dataset.center||'').split(',').map(Number);
   const hasCenter=center.length===2&&center.every(Number.isFinite);
+  const worldView=v.dataset.view==='world';
   const zoom=Number(v.dataset.zoom);
   const map=L.map(el,{scrollWheelZoom:false,preferCanvas:true}).setView(hasCenter?center:MAURITIUS,Number.isFinite(zoom)?zoom:9);
   // BASEMAP: change this URL to use a different background (see notes)
@@ -245,7 +247,9 @@ function renderViewer(v,layers){
     overlays[l.name]=lyr;
   });
   if(layers.length>1)L.control.layers(null,overlays,{collapsed:false}).addTo(map);
-  const b=group.getBounds();if(b.isValid()&&!hasCenter)map.fitBounds(b,{padding:[24,24],maxZoom:14});
+  const b=group.getBounds();
+  if(worldView)map.fitWorld();
+  else if(b.isValid()&&!hasCenter)map.fitBounds(b,{padding:[24,24],maxZoom:14});
 
   if(legendItems.length){const lg=document.createElement('div');lg.className='legend';
     lg.innerHTML=legendItems.map(x=>'<span><i style="background:'+x.color+'"></i>'+esc(x.label)+'</span>').join('');
