@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Romesh Jugroop · GIS Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--bg:#fff;--text:#111;--muted:#6b6b6b;--line:#e4e4e4;--panel:#f5f5f3;--accent:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);scroll-behavior:smooth}
@@ -37,10 +38,11 @@ h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 .sub{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
 .note{color:var(--muted);font-size:15px;margin:0 0 24px}
 .viewer{margin-bottom:56px}
-.viewer svg{display:block;width:100%;height:440px;background:var(--panel);cursor:grab;touch-action:none}
-.viewer svg:active{cursor:grabbing}
-.viewer path{fill:rgba(17,17,17,.12);stroke:#111;stroke-width:1.2;vector-effect:non-scaling-stroke}
-.viewer circle{fill:#111}
+.viewer .map{height:440px;background:var(--panel);position:relative;z-index:0}
+.viewer .leaflet-container{font:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 0 0;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;display:inline-block}
 .cap{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font-size:15px;border-bottom:1px solid var(--line)}
 .cap span{color:var(--muted)}
 .fade{margin-bottom:56px}
@@ -81,7 +83,7 @@ nav a.on{color:var(--text)}
 .js .rv.in{animation:rv .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
 .scroll{cursor:grab;user-select:none}
 @media(prefers-reduced-motion:reduce){.hero .wrap>*,.js .rv.in{animation:none}.js .rv{opacity:1}nav{transition:none}}
-@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:20px}.hero{padding:80px 0 64px}section{padding:64px 0}.viewer svg{height:320px}}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:20px}.hero{padding:80px 0 64px}section{padding:64px 0}.viewer .map{height:320px}}
 </style>
 </head>
 <body>
@@ -124,34 +126,21 @@ nav a.on{color:var(--text)}
 <h2>Maps</h2>
 <div>
 <p class="sub">Interactive</p>
-<p class="note">Drag to pan, scroll or pinch to zoom.</p>
-<!-- INTERACTIVE MAP 1: upload your GeoJSON to the data/ folder and change data-geojson below. Edit the title in <b>. -->
+<p class="note">Drag to pan, use + / − or pinch to zoom. Click a shape for details.</p>
+<!-- INTERACTIVE MAPS (all have the OpenStreetMap basemap).
+     To add a layer: put the .geojson (EPSG:4326) in data/ and list it in data-geojson.
+     Several layers on one map: data-geojson="data/a.geojson, data/b.geojson"
+     Optional layer names for the toggle box: data-names="Coastline, Reefs"
+     New map: copy a whole <div class="viewer"> block. -->
 <div class="viewer" data-geojson="data/map-1.geojson">
 <div class="cap"><b>Map title 1</b><span>GeoJSON</span></div>
 </div>
-<!-- INTERACTIVE MAP 2: upload your GeoJSON to the data/ folder and change data-geojson below. Edit the title in <b>. -->
-<div class="viewer" data-geojson="data/map-2.geojson">
-<div class="cap"><b>Map title 2</b><span>GeoJSON</span></div>
-</div><p class="sub">Interactive</p>
-<p class="note">Drag to pan, scroll or pinch to zoom.</p>
-
-<!-- existing map 1 -->
-<div class="viewer" data-geojson="data/map-1.geojson">
-<div class="cap"><b>Map title 1</b><span>GeoJSON</span></div>
-</div>
-
-<!-- existing map 2 -->
 <div class="viewer" data-geojson="data/map-2.geojson">
 <div class="cap"><b>Map title 2</b><span>GeoJSON</span></div>
 </div>
-
-<!-- YOUR NEW MAP: paste it here -->
 <div class="viewer" data-geojson="data/landcover.geojson">
 <div class="cap"><b>Land cover</b><span>GeoJSON</span></div>
 </div>
-
-<!-- Compare slider starts here -->
-<div class="fade" id="fade">
 
 <!-- FADE SLIDER: put two images in the maps/ folder named compare-1.png and compare-2.png (or change the src below). Edit the two titles in the labels. -->
 <div class="fade" id="fade">
@@ -183,58 +172,63 @@ nav a.on{color:var(--text)}
 <footer><div class="wrap">© 2026 Romesh Jugroop · Port Louis, Mauritius</div></footer>
 <div id="lb"><img alt=""></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const lb=document.getElementById('lb');
 lb.onclick=()=>lb.style.display='none';
 
-const SAMPLE={type:'FeatureCollection',features:[
- {type:'Feature',geometry:{type:'Polygon',coordinates:[[[57.3,-20.0],[57.8,-20.1],[57.75,-20.5],[57.35,-20.45],[57.3,-20.0]]]}},
- {type:'Feature',geometry:{type:'Point',coordinates:[57.45,-20.25]}}]};
-function coords(g,out){if(!g)return;
-  if(g.type==='FeatureCollection')g.features.forEach(f=>coords(f,out));
-  else if(g.type==='Feature')coords(g.geometry,out);
-  else if(g.type==='GeometryCollection')g.geometries.forEach(x=>coords(x,out));
-  else out.push(g)}
-function pathOf(g,P){
-  const ring=r=>r.map((p,i)=>(i?'L':'M')+P(p)).join('');
-  switch(g.type){
-    case 'Polygon':return g.coordinates.map(r=>ring(r)+'Z').join('');
-    case 'MultiPolygon':return g.coordinates.map(p=>p.map(r=>ring(r)+'Z').join('')).join('');
-    case 'LineString':return ring(g.coordinates);
-    case 'MultiLineString':return g.coordinates.map(ring).join('');}
-  return ''}
-function flat(a,o=[]){a.forEach(x=>typeof x[0]==='number'?o.push(x):flat(x,o));return o}
-function renderViewer(v,geo){
-  const gs=[];coords(geo,gs);
-  const pts=flat(gs.filter(g=>g.coordinates).map(g=>g.coordinates));
-  if(!pts.length)return;
-  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
-  const k=Math.cos((y0+y1)/2*Math.PI/180),S=1000/Math.max((x1-x0)*k,(y1-y0),1e-9);
-  const P=p=>((p[0]-x0)*k*S).toFixed(1)+','+((y1-p[1])*S).toFixed(1);
-  const W=(x1-x0)*k*S,H=(y1-y0)*S,pad=Math.max(W,H)*.08;
-  let svg='<svg xmlns="http://www.w3.org/2000/svg">';
-  gs.forEach(g=>{if(g.type==='Point'||g.type==='MultiPoint'){(g.type==='Point'?[g.coordinates]:g.coordinates).forEach(p=>{const [a,b]=P(p).split(',');svg+='<circle cx="'+a+'" cy="'+b+'" r="5"/>'})}else svg+='<path d="'+pathOf(g,P)+'"/>'});
-  svg+='</svg>';
-  v.insertAdjacentHTML('afterbegin',svg);
-  const s=v.querySelector('svg');let vb=[-pad,-pad,W+2*pad,H+2*pad];
-  const set=()=>s.setAttribute('viewBox',vb.join(' '));set();
-  const zoom=(f,cx,cy)=>{const r=s.getBoundingClientRect(),fx=(cx-r.left)/r.width,fy=(cy-r.top)/r.height;
-    const nw=vb[2]*f,nh=vb[3]*f;vb=[vb[0]+(vb[2]-nw)*fx,vb[1]+(vb[3]-nh)*fy,nw,nh];set()};
-  s.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:.87,e.clientX,e.clientY)},{passive:false});
-  const ptr=new Map();let pd=0;
-  s.addEventListener('pointerdown',e=>{s.setPointerCapture(e.pointerId);ptr.set(e.pointerId,e);pd=0});
-  s.addEventListener('pointerup',e=>ptr.delete(e.pointerId));
-  s.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;
-    if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
-      if(pd)zoom(pd/d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);pd=d}
-    else{const r=s.getBoundingClientRect();vb[0]-=(e.clientX-o.clientX)*vb[2]/r.width;vb[1]-=(e.clientY-o.clientY)*vb[3]/r.height;set()}
-    ptr.set(e.pointerId,e)});
+const PALETTE=['#2b6f8e','#6aa84f','#e0b341','#c4663a','#8d6bb3','#4aa6a0','#b5b5a8','#9c3d54'];
+// Colour by the "class" field (also accepts CLASS, Class, value, DN)
+const classOf=p=>p?(p.class??p.CLASS??p.Class??p.value??p.VALUE??p.DN):undefined;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const feats=g=>g.features||(g.type==='Feature'?[g]:[]);
+const pretty=f=>f.split('/').pop().replace(/\.(geo)?json$/i,'').replace(/[-_]+/g,' ');
+const MAURITIUS=[-20.25,57.55];
+
+function renderViewer(v,layers){
+  const el=document.createElement('div');el.className='map';v.prepend(el);
+  const map=L.map(el,{scrollWheelZoom:false}).setView(MAURITIUS,9);
+  // BASEMAP: change this URL to use a different background (see notes)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  // scroll-zoom only after clicking the map, so the page still scrolls normally
+  map.on('click',()=>map.scrollWheelZoom.enable());
+  el.addEventListener('mouseleave',()=>map.scrollWheelZoom.disable());
+
+  const vals=[...new Set(layers.flatMap(l=>feats(l.geo).map(f=>classOf(f.properties))).filter(x=>x!==undefined&&x!==null))]
+    .sort((a,b)=>isNaN(a)||isNaN(b)?String(a).localeCompare(String(b)):a-b);
+  const col={};vals.forEach((x,i)=>col[x]=PALETTE[i%PALETTE.length]);
+
+  const group=L.featureGroup().addTo(map),overlays={};
+  layers.forEach(l=>{
+    const lyr=L.geoJSON(l.geo,{
+      style:f=>{const c=col[classOf(f.properties)];return{color:'#111',weight:1.2,fillColor:c||'#111',fillOpacity:c?.75:.15}},
+      pointToLayer:(f,ll)=>{const c=col[classOf(f.properties)];return L.circleMarker(ll,{radius:6,color:'#111',weight:1,fillColor:c||'#111',fillOpacity:.9})},
+      onEachFeature:(f,x)=>{const p=f.properties;
+        if(p&&Object.keys(p).length)x.bindPopup(Object.entries(p).slice(0,12).map(([k,val])=>'<b>'+esc(k)+'</b>: '+esc(val)).join('<br>'))}
+    }).addTo(group);
+    overlays[l.name]=lyr;
+  });
+  if(layers.length>1)L.control.layers(null,overlays,{collapsed:false}).addTo(map);
+  const b=group.getBounds();if(b.isValid())map.fitBounds(b,{padding:[24,24],maxZoom:14});
+
+  if(vals.length){const lg=document.createElement('div');lg.className='legend';
+    lg.innerHTML=vals.map(x=>'<span><i style="background:'+col[x]+'"></i>'+esc(x)+'</span>').join('');
+    v.querySelector('.cap').before(lg)}
 }
-// Load each interactive map from its data-geojson file; show a sample shape until the file exists.
+
+// Each .viewer loads the file(s) in data-geojson (comma-separated for several layers).
 document.querySelectorAll('.viewer[data-geojson]').forEach(v=>{
-  fetch(v.dataset.geojson).then(r=>{if(!r.ok)throw 0;return r.json()}).then(g=>renderViewer(v,g))
-  .catch(()=>{renderViewer(v,SAMPLE);v.querySelector('.cap span').textContent='Placeholder · add '+v.dataset.geojson})});
+  const files=v.dataset.geojson.split(',').map(s=>s.trim()).filter(Boolean);
+  const names=(v.dataset.names||'').split(',').map(s=>s.trim());
+  Promise.all(files.map((f,i)=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()})
+    .then(geo=>({name:names[i]||pretty(f),geo})).catch(()=>null)))
+  .then(res=>{
+    const ok=res.filter(Boolean),miss=files.filter((f,i)=>!res[i]);
+    renderViewer(v,ok);
+    if(miss.length)v.querySelector('.cap span').textContent='Missing · '+miss.join(', ');
+  });
+});
 
 document.documentElement.classList.add('js');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
