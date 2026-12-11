@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Romesh Jugroop · GIS &amp; Remote Sensing Portfolio</title>
-<meta name="description" content="Portfolio of Romesh Jugroop, Marine Environmental Science student in Mauritius. GIS, remote sensing and coastal mapping. 1st Prize, NASA Space Apps Challenge.">
+<meta name="description" content="Portfolio of Romesh Jugroop, Marine Environmental Science student in Mauritius. GIS, remote sensing and coastal mapping. NASA Space Apps winner.">
 <meta property="og:title" content="Romesh Jugroop · GIS &amp; Remote Sensing Portfolio">
-<meta property="og:description" content="Marine science student mapping coastal and climate data. 1st Prize, NASA Space Apps Challenge.">
+<meta property="og:description" content="Marine science student mapping coastal and climate data. NASA Space Apps winner.">
 <meta property="og:type" content="website">
 <!-- og:image: add a full URL to a preview image once hosted, e.g. <meta property="og:image" content="https://YOURNAME.github.io/hero.jpg"> -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
@@ -131,17 +131,16 @@ nav a.on{color:var(--text)}
 <span class="eyebrow">GIS &amp; remote sensing portfolio · Mauritius</span>
 <h1>Romesh<br>Jugroop</h1>
 <p class="lead">Marine science student mapping coastal and climate data with GIS and satellite imagery.</p>
-<p><span class="badge">1st Prize · NASA Space Apps Challenge</span></p>
 </div></header>
 
 <section id="about"><div class="wrap row">
 <h2>About</h2>
 <div class="about">
 <p>I’m a BSc Marine Environmental Science student at the University of Mauritius, interested in coastal ecosystems and climate resilience. Geography at HSC level (ranked 6th nationally) sparked a long-standing interest in spatial analysis.</p>
-<p>That interest has grown into GIS and remote sensing work, including a 1st Prize at the NASA Space Apps Challenge. I’m also active in community-facing sustainability work and NGO outreach.</p>
+<p>That interest has grown into GIS and remote sensing work, including being a NASA Space Apps winner. I’m also active in community-facing sustainability work and NGO outreach.</p>
 <div class="facts">
 <div>BSc Marine Environmental Science<small>University of Mauritius, 2025 – 2028 (expected)</small></div>
-<div>1st Prize, NASA Space Apps<small>VIIRS and MODIS fire data continuity</small></div>
+<div>NASA Space Apps winner<small>Fire Rings: MODIS and VIIRS harmonisation</small></div>
 <div>Interests<small>Coastal ecosystems, climate resilience, remote sensing</small></div>
 </div>
 <div class="btns">
@@ -157,20 +156,21 @@ nav a.on{color:var(--text)}
 <div>
 <!-- FEATURED PROJECT. Replace every [PLACEHOLDER] below. -->
 <article class="proj feat rv">
-<span class="tag">1st Prize · NASA Space Apps Challenge</span>
-<h3>Harmonisation of VIIRS and MODIS for data continuity of fire activity</h3>
-<p>As older MODIS sensors are retired and replaced by VIIRS, fire activity records need to stay consistent over time. This project compared the two datasets so the long-term record can continue without a break.</p>
+<h3>Fire Rings: harmonising MODIS and VIIRS hot spots</h3>
+<p>25 years of scattered satellite fire data, harmonised, validated and turned into one honest record.</p>
 <dl class="d">
-<dt>Event</dt><dd>[PLACEHOLDER: year, and local (Mauritius) or global event]</dd>
-<dt>Problem</dt><dd>[PLACEHOLDER: the challenge in your own words]</dd>
-<dt>Data</dt><dd>VIIRS and MODIS active fire products. [PLACEHOLDER: dates, region]</dd>
-<dt>Method</dt><dd>[PLACEHOLDER: short workflow of how you compared and harmonised the datasets]</dd>
-<dt>Result</dt><dd>[PLACEHOLDER: what you found, plus a comparison map or chart]</dd>
-<dt>My role</dt><dd>[PLACEHOLDER: e.g. data processing, analysis, mapping, presentation]</dd>
-<dt>Team</dt><dd>[PLACEHOLDER: names and roles, if they agree to be credited]</dd>
-<dt>Tools</dt><dd>[PLACEHOLDER: e.g. Python, QGIS, Google Earth Engine]</dd>
+<dt>Event</dt><dd>NASA Space Apps Challenge 2026 · Challenge: Harmonization of MODIS and VIIRS Hot Spots</dd>
+<dt>Problem</dt><dd>As older MODIS sensors are retired and replaced by VIIRS, fire activity records need to stay consistent over time. This project compared the two datasets so the long-term record can continue without a break. Joined naively, the data shows false jumps after 2012 (for example +294% in Madagascar) when only the sensor changed, not the burning.</dd>
+<dt>Data</dt><dd>NASA FIRMS archive (Terra, Aqua, S-NPP, NOAA-20, NOAA-21) and FIRMS Area API; NASA POWER (rainfall and temperature); NASA GIBS and Blue Marble (globe imagery); NASA MCD64A1 Burned Area (independent check)</dd>
+<dt>Method</dt><dd>Divided the map into ~36 km² hexagons and combined five satellites to ask whether there was fire in each hexagon each day. Removed low-confidence detections and non-fire heat sources (volcanoes, factories, gas flares, offshore platforms). Calibrated on 2012 – 2019, when both sensors overlapped, to convert VIIRS into MODIS-equivalent fire-days. Tested by hiding each year and predicting it from the calculated ratio.</dd>
+<dt>Result</dt><dd>The false 2012 jump was removed: Punjab 199% → 3.1%, Tanzania 183% → -17.3%. Alerts dropped from 243 to 119 (128 fake alerts removed). Error was 1.8 – 9.2% across regions against a target of under 20%.</dd>
+<dt>Features</dt><dd>Radial fire calendar (each ring is a year), map visualisation with draw-a-box recalculation and CSV download, and an agent that flags unusual months using fixed published rules. Open data and API.</dd>
+<dt>My role</dt><dd>Marine science member of the team. [PLACEHOLDER: add what you personally did]</dd>
+<dt>Team</dt><dd>Team AR NU PENA TIPTI: Devesh Dhunookdharee (Software Engineer), Romesh Jugroop (Marine Science), Murugun Sharma (Computer Science), Priyan Ramroop (Medicine)</dd>
+<dt>Tools</dt><dd>Interactive web app and open data API. [PLACEHOLDER: add any tools you used]</dd>
 <dt>Learned</dt><dd>[PLACEHOLDER: one or two sentences]</dd>
-<dt>Link</dt><dd><a href="#">[PLACEHOLDER: team project page URL]</a></dd>
+<dt>Next steps</dt><dd>Add geostationary data at 10-minute intervals, expand from 9 regions to the whole world, and deploy on a virtual machine.</dd>
+<dt>Link</dt><dd><a href="https://fire-rings.vercel.app" target="_blank" rel="noopener">fire-rings.vercel.app</a></dd>
 </dl>
 </article>
 
@@ -189,15 +189,9 @@ nav a.on{color:var(--text)}
 <p class="tools">[PLACEHOLDER: tools]</p>
 </article>
 <article class="proj rv">
-<h3>Google Earth before / after</h3>
-<p>A time-series comparison of a Mauritian coastline or land-use change using Google Earth historical imagery.</p>
+<h3>[PLACEHOLDER: project title]</h3>
+<p>[PLACEHOLDER: one-line summary of the project]</p>
 <dl class="d"><dt>Data</dt><dd>[PLACEHOLDER]</dd><dt>Method</dt><dd>[PLACEHOLDER]</dd><dt>Result</dt><dd>[PLACEHOLDER]</dd></dl>
-<p class="tools">[PLACEHOLDER: tools]</p>
-</article>
-<article class="proj rv">
-<h3>Green campus map</h3>
-<p>A small map of recycling points and replanting areas for UOM Green Campus or the Eco School Club.</p>
-<dl class="d"><dt>Data</dt><dd>[PLACEHOLDER]</dd><dt>Result</dt><dd>[PLACEHOLDER]</dd></dl>
 <p class="tools">[PLACEHOLDER: tools]</p>
 </article>
 </div>
@@ -257,7 +251,7 @@ nav a.on{color:var(--text)}
 <div class="skills">
 <div class="rv"><div class="label">GIS</div><p>QGIS (intermediate), Google Earth, GPS</p></div>
 <div class="rv"><div class="label">Remote sensing</div><p>NASA ARSET training; satellite data (VIIRS, MODIS, Sentinel, Landsat)</p></div>
-<div class="rv"><div class="label">Programming</div><p>Python (basic), R (basic)</p></div>
+<div class="rv"><div class="label">Programming</div><p>Python (basic), R (basic), HTML (basic)</p></div>
 <div class="rv"><div class="label">Design &amp; communication</div><p>Graphic design, cartography and layout, creative and analytical writing, presentations</p></div>
 <div class="rv"><div class="label">Professional</div><p>Project management, leadership, critical thinking, adaptability</p></div>
 </div>
@@ -289,7 +283,10 @@ nav a.on{color:var(--text)}
 <li class="rv"><b>National Youth Parliament, 5th edition</b><span>2026</span></li>
 <li class="rv"><b>Volunteer, Regional Youth Council of Port-Louis</b><span>Oct 2026</span><small>Clean-up campaign on Île d’Ambre.</small></li>
 <li class="rv"><b>Event assistant, TI REGAT and PLAY FOR NATURE</b><small>Assisted at a collaborative event.</small></li>
-<li class="rv"><b>University roles, University of Mauritius</b><small>Vice Class Rep · Executive Graphic Designer, UOM Computer Club · Executive and Public Relations Officer, UOM Science Society · Event Coordinator, UOM Green Campus</small></li>
+<li class="rv"><b>Vice Class Rep</b><small>BSc Marine Environmental Science, University of Mauritius</small></li>
+<li class="rv"><b>Executive Graphic Designer, UOM Computer Club</b><small>University of Mauritius</small></li>
+<li class="rv"><b>Executive and Public Relations Officer, UOM Science Society</b><small>University of Mauritius</small></li>
+<li class="rv"><b>Event Coordinator, UOM Green Campus</b><small>University of Mauritius</small></li>
 <li class="rv"><b>Co-Founder, Eco School Club</b><span>2023 – 2024</span><small>School-wide bottle recycling drive, campaign posters and a replanting project.</small></li>
 </ul>
 </div></section>
@@ -304,7 +301,7 @@ nav a.on{color:var(--text)}
 </div></section>
 
 <footer><div class="wrap">
-<p>Data sources: [PLACEHOLDER: e.g. NASA FIRMS, Copernicus Sentinel, USGS Landsat, © OpenStreetMap contributors]</p>
+<p>Data sources: NASA FIRMS, NASA POWER, NASA GIBS, NASA MCD64A1, © OpenStreetMap contributors. [PLACEHOLDER: add other sources]</p>
 <p>© 2026 Romesh Jugroop · Mauritius</p>
 </div></footer>
 <div id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
