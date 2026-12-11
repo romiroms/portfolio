@@ -3,28 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Romesh Jugroop · GIS &amp; Remote Sensing Portfolio</title>
-<meta name="description" content="Portfolio of Romesh Jugroop, Marine Environmental Science student in Mauritius. GIS, remote sensing and coastal mapping. NASA Space Apps winner.">
-<meta property="og:title" content="Romesh Jugroop · GIS &amp; Remote Sensing Portfolio">
+<title>Jugroop Romesh · GIS &amp; Remote Sensing Portfolio</title>
+<meta name="description" content="Portfolio of Jugroop Romesh, Marine Environmental Science student in Mauritius. GIS, remote sensing and coastal mapping. NASA Space Apps winner.">
+<meta property="og:title" content="Jugroop Romesh · GIS &amp; Remote Sensing Portfolio">
 <meta property="og:description" content="Marine science student mapping coastal and climate data. NASA Space Apps winner.">
 <meta property="og:type" content="website">
-<!-- og:image: add a full URL to a preview image once hosted, e.g. <meta property="og:image" content="https://YOURNAME.github.io/hero.jpg"> -->
+<meta property="og:url" content="https://romiroms.github.io/portfolio/">
+<!-- PREVIEW IMAGE: save a 1200x630 image as tag.jpg in the same folder as index.html -->
+<meta property="og:image" content="https://romiroms.github.io/portfolio/tag.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://romiroms.github.io/portfolio/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{--bg:#fff;--text:#111;--muted:#6b6b6b;--line:#e4e4e4;--panel:#f5f5f3;--accent:#111;--gold:#e8c25a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--bg:#fff;--text:#111;--muted:#6b6b6b;--line:#e4e4e4;--panel:#f5f5f3;--accent:#111;--gold:#e8c25a;--navbg:rgba(255,255,255,.92);--lbbg:rgba(255,255,255,.97);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+/* DARK MODE: follows the visitor's device setting */
+@media(prefers-color-scheme:dark){:root{--bg:#0f1214;--text:#eceae6;--muted:#9a9a96;--line:#2a2e31;--panel:#1a1e21;--navbg:rgba(15,18,20,.92);--lbbg:rgba(15,18,20,.97);color-scheme:dark}.leaflet-tile-pane{filter:brightness(.78) contrast(1.05)}.cert:hover{border-color:var(--text)}}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Inter Tight",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--text);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--navbg);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px}
 nav b{font-weight:600}
 nav a{text-decoration:none;margin-left:28px;color:var(--muted)}
 nav a:hover{color:var(--text)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 
 /* HERO IMAGE: save your hero photo as hero.jpg in the same folder as index.html */
 .hero{padding:150px 0 120px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.1) 70%),#3a4a52 url("hero.jpg") center 62%/cover no-repeat}
@@ -43,7 +51,7 @@ h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 .facts small{display:block;color:var(--muted);margin-top:2px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .btn{display:inline-block;padding:11px 20px;border:1px solid var(--text);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none}
-.btn.fill{background:var(--text);color:#fff}
+.btn.fill{background:var(--text);color:var(--bg)}
 .sub{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
 .note{color:var(--muted);font-size:15px;margin:0 0 24px}
 
@@ -85,7 +93,7 @@ dl.d dt{color:var(--muted)}dl.d dd{margin:0}
 .fade .stage{position:relative;aspect-ratio:4/3;background:var(--panel);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#a0a0a0;font-size:13px;text-align:center;padding:16px}
 .fade .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .fade .stage img.top{opacity:0}
-.fade input[type=range]{display:block;width:100%;margin:20px 0 8px;accent-color:#111;cursor:pointer}
+.fade input[type=range]{display:block;width:100%;margin:20px 0 8px;accent-color:var(--text);cursor:pointer}
 .fade .labels{display:flex;justify-content:space-between;gap:16px;font-size:15px}
 .fade .labels span{color:var(--muted)}
 .fade .labels b{font-weight:500;color:var(--text)}
@@ -100,7 +108,7 @@ dl.d dt{color:var(--muted)}dl.d dd{margin:0}
 .contact p{max-width:560px;color:var(--muted);margin:0 0 20px}
 footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer p{margin:0 0 6px}
-#lb{position:fixed;inset:0;background:rgba(255,255,255,.97);display:none;align-items:center;justify-content:center;z-index:20;padding:24px;cursor:zoom-out}
+#lb{position:fixed;inset:0;background:var(--lbbg);display:none;align-items:center;justify-content:center;z-index:20;padding:24px;cursor:zoom-out}
 #lb img{max-width:100%;max-height:100%}
 .certs{margin-top:0}.certs .label{margin-bottom:14px}
 .scroll{width:100%;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:#bbb transparent;-webkit-overflow-scrolling:touch}
@@ -125,11 +133,11 @@ nav a.on{color:var(--text)}
 </head>
 <body>
 <div id="bar"></div>
-<nav aria-label="Main"><div class="wrap"><b>Romesh Jugroop</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#maps">Maps</a><a href="#skills">Skills</a><a href="#community">Community</a><a href="#contact">Contact</a></div></div></nav>
+<nav aria-label="Main"><div class="wrap"><b>Jugroop Romesh</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#maps">Maps</a><a href="#skills">Skills</a><a href="#community">Community</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
 <span class="eyebrow">GIS &amp; remote sensing portfolio · Mauritius</span>
-<h1>Romesh<br>Jugroop</h1>
+<h1>Jugroop<br>Romesh</h1>
 <p class="lead">Marine science student mapping coastal and climate data with GIS and satellite imagery.</p>
 </div></header>
 
@@ -165,9 +173,9 @@ nav a.on{color:var(--text)}
 <dt>Method</dt><dd>Divided the map into ~36 km² hexagons and combined five satellites to ask whether there was fire in each hexagon each day. Removed low-confidence detections and non-fire heat sources (volcanoes, factories, gas flares, offshore platforms). Calibrated on 2012 – 2019, when both sensors overlapped, to convert VIIRS into MODIS-equivalent fire-days. Tested by hiding each year and predicting it from the calculated ratio.</dd>
 <dt>Result</dt><dd>The false 2012 jump was removed: Punjab 199% → 3.1%, Tanzania 183% → -17.3%. Alerts dropped from 243 to 119 (128 fake alerts removed). Error was 1.8 – 9.2% across regions against a target of under 20%.</dd>
 <dt>Features</dt><dd>Radial fire calendar (each ring is a year), map visualisation with draw-a-box recalculation and CSV download, and an agent that flags unusual months using fixed published rules. Open data and API.</dd>
-<dt>My role</dt><dd>Marine science member of the team. [PLACEHOLDER: add what you personally did]</dd>
-<dt>Team</dt><dd>Team AR NU PENA TIPTI: Devesh Dhunookdharee (Software Engineer), Romesh Jugroop (Marine Science), Murugun Sharma (Computer Science), Priyan Ramroop (Medicine)</dd>
-<dt>Tools</dt><dd>Interactive web app and open data API. [PLACEHOLDER: add any tools you used]</dd>
+<dt>My role</dt><dd>Marine science member of the team. I led the research, defined the use cases and the application of the harmonised data, and helped prepare and deliver the presentation and pitch.</dd>
+<dt>Team</dt><dd>Team AR NU PENA TIPTI: Devesh Dhunookdharee (Software Engineer), Jugroop Romesh (Marine Science), Murugun Sharma (Computer Science), Priyan Ramroop (Medicine)</dd>
+<dt>Tools</dt><dd>The team built the interactive web app and open data API. I did not code; my work was research, use cases and communication.</dd>
 <dt>Learned</dt><dd>[PLACEHOLDER: one or two sentences]</dd>
 <dt>Next steps</dt><dd>Add geostationary data at 10-minute intervals, expand from 9 regions to the whole world, and deploy on a virtual machine.</dd>
 <dt>Link</dt><dd><a href="https://fire-rings.vercel.app" target="_blank" rel="noopener">fire-rings.vercel.app</a></dd>
@@ -302,7 +310,7 @@ nav a.on{color:var(--text)}
 
 <footer><div class="wrap">
 <p>Data sources: NASA FIRMS, NASA POWER, NASA GIBS, NASA MCD64A1, © OpenStreetMap contributors. [PLACEHOLDER: add other sources]</p>
-<p>© 2026 Romesh Jugroop · Mauritius</p>
+<p>© 2026 Jugroop Romesh · Mauritius</p>
 </div></footer>
 <div id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
 
