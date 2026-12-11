@@ -644,15 +644,9 @@ const loadEl=document.getElementById('xp-loading'),loadMsg=document.getElementBy
 function ready(){loadEl.classList.add('done')}
 if(typeof L==='undefined'){loadMsg.textContent='The map library could not load. Check your internet connection and refresh.';loadEl.querySelector('.spin').remove();return}
 const map=L.map('xp-map',{scrollWheelZoom:false,zoomControl:true}).setView([-20.25,57.55],10);
-let base;
-const dark=matchMedia('(prefers-color-scheme: dark)');
-function setBase(){if(base)map.removeLayer(base);
-  base=L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark.matches?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,keepBuffer:4,updateWhenIdle:false,updateInterval:80,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
-  let failed=0;base.on('tileerror',()=>{if(++failed===3){map.removeLayer(base);base=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,keepBuffer:4,updateWhenIdle:false,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);base.on('load',ready)}})
-  base.on('load',ready)}
-setBase();
+// BASEMAP: OpenStreetMap, no API key needed (same as the Maps section)
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,keepBuffer:4,updateWhenIdle:false,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map).on('load',ready);
 setTimeout(()=>{if(!loadEl.classList.contains('done')){loadMsg.textContent='Map tiles are slow to load. Showing markers meanwhile.';setTimeout(ready,1800)}},7000);
-dark.addEventListener?.('change',setBase);
 map.on('click',()=>map.scrollWheelZoom.enable());
 map.getContainer().addEventListener('mouseleave',()=>map.scrollWheelZoom.disable());
 
