@@ -129,11 +129,83 @@ nav a.on{color:var(--text)}
 @media(prefers-reduced-motion:reduce){.hero .wrap>*,.js .rv.in{animation:none}.js .rv{opacity:1}nav{transition:none}}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:20px}.hero{padding:80px 0 64px}section{padding:64px 0}.viewer .map{height:320px}nav a{margin-left:14px;font-size:13px}dl.d{grid-template-columns:1fr;gap:2px 0}dl.d dd{margin-bottom:10px}}
 @media(max-width:560px){nav b{display:none}nav .wrap{justify-content:center}nav a:first-child{margin-left:0}.cm li{grid-template-columns:1fr}.cm span{white-space:normal}}
+/* EXPERIENCE MAP (scoped to #xp) */
+#xp{--card:var(--bg)}
+@media(prefers-color-scheme:dark){#xp{--card:#1d2226}}
+#xp .app{display:grid;grid-template-columns:370px minmax(0,1fr);height:640px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+#xp .side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--bg)}
+#xp .top{padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+#xp .chips{display:flex;flex-wrap:wrap;gap:8px}
+#xp .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--text);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s,background .2s}
+#xp .chip:hover{background:var(--panel)}
+#xp .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#xp .chip[aria-pressed="false"]{opacity:.4}
+#xp .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted)}
+#xp .go{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:0;background:var(--text);color:var(--bg);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#xp .list{flex:1;overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:8px}
+#xp .card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+#xp .card:hover{transform:translateX(3px)}
+#xp .card[hidden]{display:none}
+#xp .card .t{display:flex;align-items:center;gap:10px}
+#xp .card .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+#xp .card b{font-weight:600;font-size:15px;line-height:1.25}
+#xp .card small{display:block;color:var(--muted);font-size:13px;margin:4px 0 0 34px}
+#xp .card .more{display:none;margin:10px 0 0 34px;font-size:14px;line-height:1.5}
+#xp .card .more em{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:6px}
+#xp .card.on{box-shadow:0 8px 24px rgba(0,0,0,.14);border-color:var(--c)}
+#xp .card.on .more{display:block;animation:rise .35s ease both}
+#xp .card:focus-visible,#xp .chip:focus-visible,#xp .go:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+#xp .mapbox{position:relative;min-height:420px}
+#xp #xp-map{position:absolute;inset:0;background:var(--panel);z-index:0}
+#xp .leaflet-container{font:inherit}
+#xp .pin{position:relative;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 14px "Inter Tight",sans-serif;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+#xp .pin::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--c);animation:pulse 2.4s ease-out infinite}
+#xp .leaflet-marker-icon.sel .pin{transform:scale(1.4)}
+#xp .leaflet-marker-icon:hover .pin{transform:scale(1.2)}
+#xp .leaflet-tooltip{border:0;border-radius:8px;padding:6px 10px;font:600 13px "Inter Tight",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#xp .leaflet-tooltip-top:before{display:none}
+#xp .loading{position:absolute;inset:0;z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--panel);color:var(--muted);font-size:14px;text-align:center;padding:24px;transition:opacity .4s}
+#xp .loading.done{opacity:0;pointer-events:none}
+#xp .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--text);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#xp .reset{position:absolute;right:12px;bottom:28px;z-index:500;padding:8px 14px;border-radius:999px;border:0;background:var(--bg);color:var(--text);font:600 13px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#xp .stats{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 28px}
+#xp .stats span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;background:var(--card)}
+#xp .app{border:0;border-radius:24px;box-shadow:0 30px 70px -28px rgba(0,0,0,.4),0 0 0 1px var(--line)}
+#xp .top{position:relative}
+#xp .prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,#2b6f8e,#4f9a3a,#d99a1c)}
+@keyframes fill{from{width:0}to{width:100%}}
+#xp .card{border-radius:14px;border-left-width:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,var(--card)),var(--card));animation:rise .5s ease both;animation-delay:calc(var(--i,0)*80ms)}
+#xp .card .n{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+#xp .pin{width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#xp .pin::after{display:none}
+#xp .pin span{transform:rotate(45deg);display:block}
+#xp .leaflet-marker-icon.sel .pin{transform:rotate(-45deg) scale(1.3)}
+#xp .leaflet-marker-icon:hover .pin{transform:rotate(-45deg) scale(1.15)}
+#xp .leaflet-tooltip{background:#111;color:#fff}
+#xp .leaflet-tooltip-top:before{display:none}
+#xp .leaflet-bar{border:0!important;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}
+#xp .leaflet-bar a{background:var(--bg);color:var(--text);border-bottom-color:var(--line)}
+#xp .reset{background:var(--bg);color:var(--text)}
+@media(prefers-reduced-motion:reduce){#xp .card{animation:none}
+#xp .prog{display:none}
+}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#xp .spin{animation-duration:2s}
+#xp .pin::after,#xp .card.on .more{animation:none}
+#xp .card,#xp .pin{transition:none}
+}
+@media(max-width:820px){#xp .app{grid-template-columns:1fr;grid-template-rows:420px auto;height:auto}
+#xp .mapbox{order:-1}
+#xp .side{border-right:0;border-top:1px solid var(--line)}
+#xp .list{max-height:360px}
+}
 </style>
 </head>
 <body>
 <div id="bar"></div>
-<nav aria-label="Main"><div class="wrap"><b>Jugroop Romesh</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#maps">Maps</a><a href="#skills">Skills</a><a href="#community">Community</a><a href="#contact">Contact</a></div></div></nav>
+<nav aria-label="Main"><div class="wrap"><b>Jugroop Romesh</b><div><a href="#about">About</a><a href="#maps">Maps</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#community">Community</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
 <span class="eyebrow">GIS &amp; remote sensing portfolio · Mauritius</span>
@@ -155,53 +227,6 @@ nav a.on{color:var(--text)}
 <a class="btn fill" href="#projects">View projects</a>
 <!-- Put your CV PDF at assets/CV.pdf -->
 <a class="btn" href="assets/CV.pdf" download>Download CV</a>
-</div>
-</div>
-</div></section>
-
-<section id="projects"><div class="wrap row">
-<h2>Projects</h2>
-<div>
-<!-- FEATURED PROJECT. Replace every [PLACEHOLDER] below. -->
-<article class="proj feat rv">
-<h3>Fire Rings: harmonising MODIS and VIIRS hot spots</h3>
-<p>25 years of scattered satellite fire data, harmonised, validated and turned into one honest record.</p>
-<dl class="d">
-<dt>Event</dt><dd>NASA Space Apps Challenge 2026 · Challenge: Harmonization of MODIS and VIIRS Hot Spots</dd>
-<dt>Problem</dt><dd>As older MODIS sensors are retired and replaced by VIIRS, fire activity records need to stay consistent over time. This project compared the two datasets so the long-term record can continue without a break. Joined naively, the data shows false jumps after 2012 (for example +294% in Madagascar) when only the sensor changed, not the burning.</dd>
-<dt>Data</dt><dd>NASA FIRMS archive (Terra, Aqua, S-NPP, NOAA-20, NOAA-21) and FIRMS Area API; NASA POWER (rainfall and temperature); NASA GIBS and Blue Marble (globe imagery); NASA MCD64A1 Burned Area (independent check)</dd>
-<dt>Method</dt><dd>Divided the map into ~36 km² hexagons and combined five satellites to ask whether there was fire in each hexagon each day. Removed low-confidence detections and non-fire heat sources (volcanoes, factories, gas flares, offshore platforms). Calibrated on 2012 – 2019, when both sensors overlapped, to convert VIIRS into MODIS-equivalent fire-days. Tested by hiding each year and predicting it from the calculated ratio.</dd>
-<dt>Result</dt><dd>The false 2012 jump was removed: Punjab 199% → 3.1%, Tanzania 183% → -17.3%. Alerts dropped from 243 to 119 (128 fake alerts removed). Error was 1.8 – 9.2% across regions against a target of under 20%.</dd>
-<dt>Features</dt><dd>Radial fire calendar (each ring is a year), map visualisation with draw-a-box recalculation and CSV download, and an agent that flags unusual months using fixed published rules. Open data and API.</dd>
-<dt>My role</dt><dd>Marine science member of the team. I led the research, defined the use cases and the application of the harmonised data, and helped prepare and deliver the presentation and pitch.</dd>
-<dt>Team</dt><dd>Team AR NU PENA TIPTI: Devesh Dhunookdharee (Software Engineer), Jugroop Romesh (Marine Science), Murugun Sharma (Computer Science), Priyan Ramroop (Medicine)</dd>
-<dt>Tools</dt><dd>The team built the interactive web app and open data API. I did not code; my work was research, use cases and communication.</dd>
-<dt>Learned</dt><dd>[PLACEHOLDER: one or two sentences]</dd>
-<dt>Next steps</dt><dd>Add geostationary data at 10-minute intervals, expand from 9 regions to the whole world, and deploy on a virtual machine.</dd>
-<dt>Link</dt><dd><a href="https://fire-rings.vercel.app" target="_blank" rel="noopener">fire-rings.vercel.app</a></dd>
-</dl>
-</article>
-
-<div class="projs">
-<!-- Duplicate an <article class="proj rv"> block to add a project. Keep the same structure. -->
-<article class="proj rv">
-<h3>Mauritius land cover map</h3>
-<p>Land cover or vegetation map from free Sentinel or Landsat imagery, built after my NASA ARSET Remote Sensing training.</p>
-<dl class="d"><dt>Data</dt><dd>[PLACEHOLDER]</dd><dt>Method</dt><dd>[PLACEHOLDER]</dd><dt>Result</dt><dd>[PLACEHOLDER]</dd></dl>
-<p class="tools">[PLACEHOLDER: tools]</p>
-</article>
-<article class="proj rv">
-<h3>Coastal and clean-up map</h3>
-<p>Mapping clean-up sites or waste hotspots, for example the Île d’Ambre clean-up campaign.</p>
-<dl class="d"><dt>Data</dt><dd>[PLACEHOLDER]</dd><dt>Method</dt><dd>[PLACEHOLDER]</dd><dt>Result</dt><dd>[PLACEHOLDER]</dd></dl>
-<p class="tools">[PLACEHOLDER: tools]</p>
-</article>
-<article class="proj rv">
-<h3>[PLACEHOLDER: project title]</h3>
-<p>[PLACEHOLDER: one-line summary of the project]</p>
-<dl class="d"><dt>Data</dt><dd>[PLACEHOLDER]</dd><dt>Method</dt><dd>[PLACEHOLDER]</dd><dt>Result</dt><dd>[PLACEHOLDER]</dd></dl>
-<p class="tools">[PLACEHOLDER: tools]</p>
-</article>
 </div>
 </div>
 </div></section>
@@ -253,6 +278,48 @@ nav a.on{color:var(--text)}
 </div>
 </div></section>
 
+<section id="projects"><div class="wrap row">
+<h2>Projects</h2>
+<div>
+<!-- FEATURED PROJECT. Replace every [PLACEHOLDER] below. -->
+<article class="proj feat rv">
+<h3>Fire Rings: harmonising MODIS and VIIRS hot spots</h3>
+<p>25 years of scattered satellite fire data, harmonised, validated and turned into one honest record.</p>
+<dl class="d">
+<dt>Event</dt><dd>NASA Space Apps Challenge 2026 · Harmonization of MODIS and VIIRS Hot Spots</dd>
+<dt>Problem</dt><dd>MODIS is being replaced by VIIRS, and joining the two creates false jumps in fire records (for example +294% in Madagascar after 2012), when only the sensor changed.</dd>
+<dt>Data</dt><dd>NASA FIRMS (five satellites), POWER, GIBS and MCD64A1 Burned Area</dd>
+<dt>Method</dt><dd>Mapped fire-days in ~36 km² hexagons, removed non-fire heat sources, calibrated VIIRS to MODIS-equivalent on the 2012 – 2019 overlap, and tested by hiding each year.</dd>
+<dt>Result</dt><dd>False jump removed (Punjab 199% → 3.1%), fake alerts cut from 243 to 119, error 1.8 – 9.2% against a target of under 20%.</dd>
+<dt>My role</dt><dd>Research, use cases and application, presentation and pitch.</dd>
+<dt>Team</dt><dd>AR NU PENA TIPTI: Devesh Dhunookdharee, Jugroop Romesh, Murugun Sharma, Priyan Ramroop</dd>
+</dl>
+</article>
+
+<div class="projs">
+<!-- Duplicate an <article class="proj rv"> block to add a project. Keep the same structure. -->
+<article class="proj rv">
+<h3>Mauritius land cover map</h3>
+<p>Land cover or vegetation map from free Sentinel or Landsat imagery, built after my NASA ARSET Remote Sensing training.</p>
+<dl class="d"><dt>Data</dt><dd>[PLACEHOLDER]</dd><dt>Method</dt><dd>[PLACEHOLDER]</dd><dt>Result</dt><dd>[PLACEHOLDER]</dd></dl>
+<p class="tools">[PLACEHOLDER: tools]</p>
+</article>
+<article class="proj rv">
+<h3>Coastal and clean-up map</h3>
+<p>Mapping clean-up sites or waste hotspots, for example the Île d’Ambre clean-up campaign.</p>
+<dl class="d"><dt>Data</dt><dd>[PLACEHOLDER]</dd><dt>Method</dt><dd>[PLACEHOLDER]</dd><dt>Result</dt><dd>[PLACEHOLDER]</dd></dl>
+<p class="tools">[PLACEHOLDER: tools]</p>
+</article>
+<article class="proj rv">
+<h3>[PLACEHOLDER: project title]</h3>
+<p>[PLACEHOLDER: one-line summary of the project]</p>
+<dl class="d"><dt>Data</dt><dd>[PLACEHOLDER]</dd><dt>Method</dt><dd>[PLACEHOLDER]</dd><dt>Result</dt><dd>[PLACEHOLDER]</dd></dl>
+<p class="tools">[PLACEHOLDER: tools]</p>
+</article>
+</div>
+</div>
+</div></section>
+
 <section id="skills"><div class="wrap row">
 <h2>Skills</h2>
 <div>
@@ -297,6 +364,35 @@ nav a.on{color:var(--text)}
 <li class="rv"><b>Event Coordinator, UOM Green Campus</b><small>University of Mauritius</small></li>
 <li class="rv"><b>Co-Founder, Eco School Club</b><span>2023 – 2024</span><small>School-wide bottle recycling drive, campaign posters and a replanting project.</small></li>
 </ul>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<div class="row">
+<h2>Experience</h2>
+<div>
+<p class="sub">Where I’ve been involved</p>
+<p class="note">Clean-ups, events, outreach and youth representation across Mauritius. Pick a place, or press play for a guided tour.</p>
+</div>
+</div>
+<div id="xp" style="margin-top:8px">
+<div class="stats" id="xp-stats"></div>
+
+<div class="app">
+  <aside class="side">
+    <div class="top">
+      <div class="chips" id="xp-chips" role="group" aria-label="Filter by type"></div>
+      <div class="prog" id="xp-prog"></div>
+      <div class="bar"><span id="xp-count"></span><button class="go" id="xp-tour" type="button">▶ Play tour</button></div>
+    </div>
+    <div class="list" id="xp-list"></div>
+  </aside>
+  <div class="mapbox">
+    <div id="xp-map" role="region" aria-label="Map of experience locations"></div>
+    <div class="loading" id="xp-loading" role="status"><div class="spin"></div><span id="xp-loadmsg">Loading map…</span></div>
+    <button class="reset" id="xp-reset" type="button">Show all</button>
+  </div>
+</div>
+</div>
 </div></section>
 
 <section id="contact"><div class="wrap row">
@@ -517,6 +613,104 @@ addEventListener('pointermove',e=>{if(dn)sc.scrollLeft=sl-(e.clientX-sx)});
     }
     done();
   });
+})();
+</script>
+<script>
+/* EXPERIENCE MAP: edit the PLACES list below */
+(function(){
+
+const CATS={
+  cleanup:{label:'Clean-ups',color:'#2b6f8e'},
+  outreach:{label:'Outreach',color:'#4f9a3a'},
+  event:{label:'Events',color:'#d99a1c'},
+  youth:{label:'Youth & parliament',color:'#8d6bb3'},
+  community:{label:'Community projects',color:'#c4663a'},
+  research:{label:'Research',color:'#2f9a8f'}
+};
+
+/* PLACES: edit or add experiences here. ll = [latitude, longitude]. */
+const PLACES=[
+ {cat:'cleanup',title:'Île d’Ambre clean-up',place:'Île d’Ambre, Rivière du Rempart',org:'Regional Youth Council of Port-Louis',note:'Volunteered in a clean-up campaign on the islet.',ll:[-20.0667,57.7333],approx:false},
+ {cat:'cleanup',title:'SSR Hospital clean-up',place:'SSR National Hospital, Pamplemousses',org:'Ble Ver · Ministry of Environment, Solid Waste Management and Climate Change',note:'Took part in the Ble Ver clean-up initiative.',ll:[-20.1005,57.5768],approx:true},
+ {cat:'event',title:'TI REGAT event',place:'Le Morne',org:'TI REGAT · PLAY FOR NATURE · Coral Garden Conservation NGO',note:'Assisted at an event held in collaboration with TI REGAT, PLAY FOR NATURE and Coral Garden Conservation NGO.',ll:[-20.4600,57.3170],approx:true},
+ {cat:'outreach',title:'West coast awareness talk',place:'Westcoast International Secondary School, Cascavelle',org:'Coral Garden Conservation NGO',note:'Presented on ecosystems, ecosystem threats and Crown of Thorns projects.',ll:[-20.3000,57.3990],approx:true},
+ {cat:'youth',title:'National Youth Parliament',place:'Port Louis',org:'National Youth Parliament',note:'Served as Sergeant at Arms at the 5th edition.',ll:[-20.1631,57.5013],approx:true},
+ {cat:'community',title:'Women’s health project',place:'Morcellement St André, Pamplemousses',org:'Faith NGO',note:'Planned and led a women’s health project.',ll:[-20.0720,57.5683],approx:false},
+ {cat:'community',title:'Winter donation drive',place:'Port Louis',org:'Faith NGO',note:'Planned and led a winter donation drive.',ll:[-20.1665,57.5075],approx:true},
+ {cat:'research',title:'MOI research internship',place:'Mauritius Oceanography Institute, Albion',org:'Mauritius Oceanography Institute',note:'Research internship in Physical Oceanography and Biosciences: GIS mapping, beach profiling and DNA barcoding.',ll:[-20.2110,57.4050],approx:true}
+];
+
+const loadEl=document.getElementById('xp-loading'),loadMsg=document.getElementById('xp-loadmsg');
+function ready(){loadEl.classList.add('done')}
+if(typeof L==='undefined'){loadMsg.textContent='The map library could not load. Check your internet connection and refresh.';loadEl.querySelector('.spin').remove();return}
+const map=L.map('xp-map',{scrollWheelZoom:false,zoomControl:true}).setView([-20.25,57.55],10);
+let base;
+const dark=matchMedia('(prefers-color-scheme: dark)');
+function setBase(){if(base)map.removeLayer(base);
+  base=L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark.matches?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,keepBuffer:4,updateWhenIdle:false,updateInterval:80,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+  let failed=0;base.on('tileerror',()=>{if(++failed===3){map.removeLayer(base);base=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,keepBuffer:4,updateWhenIdle:false,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);base.on('load',ready)}})
+  base.on('load',ready)}
+setBase();
+setTimeout(()=>{if(!loadEl.classList.contains('done')){loadMsg.textContent='Map tiles are slow to load. Showing markers meanwhile.';setTimeout(ready,1800)}},7000);
+dark.addEventListener?.('change',setBase);
+map.on('click',()=>map.scrollWheelZoom.enable());
+map.getContainer().addEventListener('mouseleave',()=>map.scrollWheelZoom.disable());
+
+const list=document.getElementById('xp-list'),chips=document.getElementById('xp-chips'),count=document.getElementById('xp-count');
+const active=new Set(Object.keys(CATS));let sel=null,timer=null,halo=null;const prog=document.getElementById('xp-prog');
+const nTypes=new Set(PLACES.map(p=>p.cat)).size;
+document.getElementById('xp-stats').innerHTML='<span>'+PLACES.length+' places</span><span>'+nTypes+' types</span><span>All across Mauritius</span>';
+const tourBtn=document.getElementById('xp-tour');
+
+PLACES.forEach((p,i)=>{
+  const c=CATS[p.cat].color;
+  p.marker=L.marker(p.ll,{icon:L.divIcon({className:'',html:'<div class="pin" style="--c:'+c+'"><span>'+(i+1)+'</span></div>',iconSize:[36,36],iconAnchor:[18,44]}),title:p.title})
+    .addTo(map).bindTooltip(p.title,{direction:'top',offset:[0,-42]});
+  p.marker.on('click',()=>{stopTour();select(p)});
+  p.card=document.createElement('button');p.card.type='button';p.card.className='card';p.card.style.setProperty('--i',i);p.card.style.setProperty('--c',c);
+  p.card.innerHTML='<span class="t"><span class="n">'+(i+1)+'</span><b>'+p.title+'</b></span><small>'+p.place+'</small>'+
+    '<div class="more">'+p.note+'<em>'+[p.org,p.approx?'approximate location':''].filter(Boolean).join(' · ')+'</em></div>';
+  p.card.onclick=()=>{stopTour();select(p)};
+  list.appendChild(p.card);
+});
+
+function select(p){
+  sel=p;
+  PLACES.forEach(q=>{const on=q===p;q.card.classList.toggle('on',on);q.card.setAttribute('aria-expanded',on);
+    const el=q.marker.getElement();if(el)el.classList.toggle('sel',on);q.marker.setZIndexOffset(on?1000:0)});
+  if(halo)map.removeLayer(halo);
+  halo=L.circle(p.ll,{radius:900,color:CATS[p.cat].color,weight:2,opacity:.6,fillColor:CATS[p.cat].color,fillOpacity:.14,interactive:false}).addTo(map);
+  if(timer){prog.style.animation='none';void prog.offsetWidth;prog.style.animation='fill 4.2s linear forwards'}
+  map.flyTo(p.ll,13,{duration:.9});
+  p.card.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function visible(){return PLACES.filter(p=>active.has(p.cat))}
+function showAll(animate=true){
+  sel=null;if(halo){map.removeLayer(halo);halo=null}PLACES.forEach(q=>{q.card.classList.remove('on');q.marker.getElement()?.classList.remove('sel');q.marker.setZIndexOffset(0)});
+  const v=visible().map(p=>p.ll);if(v.length)animate?map.flyToBounds(v,{padding:[60,60],maxZoom:11,duration:1}):map.fitBounds(v,{padding:[60,60],maxZoom:11,animate:false});
+}
+function refresh(animate=true){
+  PLACES.forEach(p=>{const on=active.has(p.cat);p.card.hidden=!on;on?p.marker.addTo(map):map.removeLayer(p.marker)});
+  count.textContent=visible().length+' place'+(visible().length===1?'':'s');
+  showAll(animate);
+}
+function stopTour(){prog.style.animation='none';if(timer){clearInterval(timer);timer=null;tourBtn.textContent='▶ Play tour'}}
+tourBtn.onclick=()=>{
+  if(timer)return stopTour();
+  const v=visible();if(!v.length)return;
+  let i=0;tourBtn.textContent='❚❚ Stop tour';
+  timer=setInterval(()=>{i=(i+1)%v.length;select(v[i])},4200);select(v[0]);
+};
+document.getElementById('xp-reset').onclick=()=>{stopTour();showAll()};
+
+Object.entries(CATS).forEach(([k,c])=>{
+  const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','true');
+  b.innerHTML='<i style="background:'+c.color+'"></i>'+c.label;
+  b.onclick=()=>{stopTour();active.has(k)?active.delete(k):active.add(k);b.setAttribute('aria-pressed',active.has(k));refresh()};
+  chips.appendChild(b);
+});
+map.invalidateSize();refresh(false);addEventListener('resize',()=>map.invalidateSize());
+
 })();
 </script>
 </body>
