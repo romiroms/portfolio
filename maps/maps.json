@@ -7,12 +7,14 @@
   },
   {
     "file": "map-1.png",
-    "title": "Map title 1",
-    "note": "GeoJSON"
+    "title": "New York City Population Density",
+    "note": "2010 Census · QGIS",
+    "description": "Population density by Neighborhood Tabulation Area, showing the concentration of residents across New York City's boroughs."
   },
   {
     "file": "map-2.png",
-    "title": "Map title 2",
-    "note": "GeoJSON"
+    "title": "The Portfolio Study Companion",
+    "note": "A well-earned break",
+    "description": "Even great mapping sessions need a little comic relief."
   }
 ]
