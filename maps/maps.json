@@ -1,0 +1,18 @@
+[
+  {
+    "file": "Encroachment.png",
+    "title": "Wetlands and Built-up Encroachment in North-East Mauritius",
+    "note": "December 2026 · QGIS",
+    "description": "A screening map identifying built-up areas within 100 m of coastal wetlands between Île d'Ambre and Petit Village. It highlights possible coastal squeeze near Poudre d'Or, Bois d'Oiseaux and Petit Village."
+  },
+  {
+    "file": "map-1.png",
+    "title": "Map title 1",
+    "note": "GeoJSON"
+  },
+  {
+    "file": "map-2.png",
+    "title": "Map title 2",
+    "note": "GeoJSON"
+  }
+]
