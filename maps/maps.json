@@ -16,5 +16,17 @@
     "title": "The Portfolio Study Companion",
     "note": "A well-earned break",
     "description": "Even great mapping sessions need a little comic relief."
+  },
+  {
+    "file": "flicenflacsouth.png",
+    "title": "Shoreline Change at Flic en Flac, Mauritius",
+    "note": "2005, 2015 & 2025 · Landsat / QGIS",
+    "description": "A 30 m Landsat-based comparison of the Flic en Flac shoreline using NDWI-derived coastal outlines for 2005, 2015 and 2025. The map shows localized shoreline shifts along the developed west coast; changes of about 30 m or less may be inconclusive because tides were not corrected."
+  },
+  {
+    "file": "flicenflacnorth.png",
+    "title": "Shoreline Change at Northern Flic en Flac, Mauritius",
+    "note": "2005, 2015 & 2025 · Landsat / QGIS",
+    "description": "A 30 m Landsat-based comparison of the northern Flic en Flac shoreline, showing NDWI-derived coastal outlines for 2005, 2015 and 2025 against satellite imagery. The mapped outlines reveal localized shifts along the coast; changes of about 30 m or less may be inconclusive because tides were not corrected."
   }
 ]
