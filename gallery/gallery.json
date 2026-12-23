@@ -3,108 +3,108 @@
     "file": "ile-d-ambre-team.jpg",
     "title": "Île d'Ambre Clean-up Team",
     "cat": "Île d'Ambre",
-    "desc": "Volunteers gather beneath the island's trees during a clean-up outing."
+    "desc": "Île d’Ambre group picture."
   },
   {
     "file": "ile-d-ambre-lagoon.jpg",
     "title": "Mangrove Lagoon at Île d'Ambre",
     "cat": "Île d'Ambre",
-    "desc": "A shallow lagoon bordered by mangroves, photographed during the island outing.",
+    "desc": "Mangrove",
     "size": "wide"
   },
   {
     "file": "ile-d-ambre-cleanup-boat.jpg",
     "title": "Collected Waste Ready for Transport",
     "cat": "Île d'Ambre",
-    "desc": "Volunteers load filled collection sacks into a boat during a shoreline clean-up.",
+    "desc": "Collected waste",
     "size": "tall"
   },
   {
     "file": "faith-community-group.jpg",
     "title": "Faith Community Group",
     "cat": "Faith",
-    "desc": "A group photo from a Faith community gathering."
+    "desc": "Faith women's health project"
   },
   {
     "file": "faith-community-gathering.jpg",
     "title": "Faith Community Gathering",
     "cat": "Faith",
-    "desc": "Participants gather for a Faith community event.",
+    "desc": "Faith NGO",
     "size": "wide"
   },
   {
     "file": "faith-community-walk.jpg",
     "title": "Community Walk",
     "cat": "Faith",
-    "desc": "A community group walks together along a city street.",
+    "desc": "Donation Drive in Port Louis",
     "size": "tall"
   },
   {
     "file": "west-coast-outreach-team.jpg",
     "title": "West Coast Coral Outreach Team",
     "cat": "West Coast Outreach",
-    "desc": "Organisers and volunteers pose together at a Coral Garden Conservation event.",
+    "desc": "Coral Garden Conservation at West Coast",
     "size": "wide"
   },
   {
     "file": "west-coast-coral-presentation.jpg",
     "title": "Coral Conservation Presentation",
     "cat": "West Coast Outreach",
-    "desc": "Volunteers share a coral conservation presentation with students.",
+    "desc": "Coral Garden Conservation at West Coast",
     "size": "wide"
   },
   {
     "file": "west-coast-outreach-session.jpg",
     "title": "Coral Education Session",
     "cat": "West Coast Outreach",
-    "desc": "Speakers present a coral conservation session to students.",
+    "desc": "Coral Garden Conservation at West Coast",
     "size": "wide"
   },
   {
     "file": "eco-techrise-award-team.jpg",
     "title": "Eco TechRise Team Recognition",
     "cat": "Eco TechRise",
-    "desc": "The Eco TechRise team poses together with event medals."
+    "desc": "Eco TechRise"
   },
   {
     "file": "youth-parliament-panel.jpg",
     "title": "Youth Parliament Discussion",
     "cat": "Youth Parliament",
-    "desc": "Young delegates take part in a discussion with invited speakers.",
+    "desc": "Visit of the Speaker of Seychelles",
     "size": "tall"
   },
   {
     "file": "youth-parliament-delegates.jpg",
     "title": "Youth Parliament Delegates",
     "cat": "Youth Parliament",
-    "desc": "Participants gather in a conference venue during a youth parliament event."
+    "desc": "NYP"
   },
   {
     "file": "youth-parliament-gathering.jpg",
     "title": "Youth Parliament Gathering",
     "cat": "Youth Parliament",
-    "desc": "Delegates and guests pose together at a formal youth event.",
+    "desc": "Youth Parliament Gathering",
     "size": "wide"
   },
   {
     "file": "nasa-space-apps-team-award.jpg",
     "title": "NASA Space Apps Team Recognition",
     "cat": "NASA Space Apps",
-    "desc": "Team members present their certificates at an awards event.",
+    "desc": "NASA Space Apps win",
     "size": "wide"
   },
   {
     "file": "nasa-space-apps-presentation.jpg",
     "title": "NASA Space Apps Project Presentation",
     "cat": "NASA Space Apps",
-    "desc": "A team member presents a project at the Rajiv Gandhi Science Centre.",
+    "desc": "Presenting at NASA Space Apps",
     "size": "wide"
   },
   {
     "file": "mauritius-rocky-shoreline.jpg",
     "title": "Mauritius Rocky Shoreline",
     "cat": "Coastal Landscapes",
-    "desc": "Waves break over a rocky shoreline framed by coastal vegetation.",
+    "desc": "Mauritius Oceanography Institute",
     "size": "wide"
   }
 ]
