@@ -890,9 +890,9 @@ document.querySelectorAll(".chap figure img").forEach(i=>i.addEventListener("cli
 <script>
 /* GALLERY: just drop photos into the gallery/ folder next to index.html.
    EASIEST: name them 1.jpg, 2.jpg, 3.jpg ... (jpg, jpeg, png or webp, up to 40). They appear automatically.
-   WITH DESCRIPTIONS: also create gallery/gallery.json (see gallery/gallery.example.json):
-   [ {"file":"ambre.jpg","cat":"Community","desc":"Clean-up on Île d’Ambre","size":"tall"} ]
-   size is optional: "tall" or "wide". cat and desc are optional. */
+   WITH TITLES AND DESCRIPTIONS: also create gallery/gallery.json:
+   [ {"file":"ambre.jpg","title":"Île d’Ambre clean-up","cat":"Community","desc":"Volunteers on the island","size":"tall"} ]
+   size is optional: "tall" or "wide". title, cat and desc are optional. */
 (function(){
 const grid=document.getElementById('gx-grid'),chips=document.getElementById('gx-chips');
 const EXT=['jpg','jpeg','png','webp'],MAX=40;
@@ -908,12 +908,12 @@ async function numbered(){
 function render(list){
   if(!list.length){grid.outerHTML='<p class="note">Photos coming soon.</p>';chips.remove();return}
   list.forEach(it=>{
-    const src=it.file.includes('/')?it.file:'gallery/'+it.file,cat=it.cat||'',desc=it.desc||'';
+    const src=it.file.includes('/')?it.file:'gallery/'+it.file,cat=it.cat||'',title=it.title||cat,desc=it.desc||'';
     const b=document.createElement('button');b.type='button';b.className='gx-item '+(it.size||'');b.dataset.cat=cat;
-    if(desc)b.setAttribute('aria-label',desc);
-    b.innerHTML='<img loading="lazy" alt="">'+((cat||desc)?'<span class="gx-cap"><b></b><span></span></span>':'');
+    if(title||desc)b.setAttribute('aria-label',title?(desc?title+': '+desc:title):desc);
+    b.innerHTML='<img loading="lazy" alt="">'+((title||desc)?'<span class="gx-cap"><b></b><span></span></span>':'');
     const img=b.querySelector('img');img.src=src;img.alt=desc;img.onerror=()=>b.remove();
-    if(cat||desc){b.querySelector('b').textContent=cat;b.querySelector('.gx-cap span').textContent=desc}
+    if(title||desc){b.querySelector('b').textContent=title;b.querySelector('.gx-cap span').textContent=desc}
     b.onclick=()=>{lb.querySelector('img').src=src;lb.style.display='flex'};
     grid.appendChild(b);
   });
