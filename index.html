@@ -27,7 +27,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);scroll-behavio
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Manrope",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--text);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{width:100%;max-width:none;margin:0 auto;padding:0 clamp(16px,2vw,36px)}
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--navbg);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px}
 nav b{font-weight:600}
@@ -44,20 +44,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 h1{font-size:clamp(48px,10vw,120px);line-height:.95;letter-spacing:-.045em;font-weight:600;margin:20px 0 32px}
 .lead{max-width:520px;font-size:20px;margin:0}
 section{padding:96px 0;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px}.row>*{min-width:0}
+.row{display:block}.row>*{min-width:0}.row>h2{margin:0 0 28px}
 h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:6px 0 0}
 /* ABOUT INTRO + PAGE-SCROLLING COMMUNITY */
 #about{padding:100px 0 112px}
-#about .about-intro{max-width:1120px;margin:0 auto;padding:0 24px}
+#about .about-intro{width:100%;max-width:none;margin:0 auto;padding:0 clamp(16px,2vw,36px)}
 #about .about-intro h2{margin:0 0 28px}
-#about .about-intro .about{max-width:900px}
-#about .about-intro .about p{font-size:clamp(20px,2.1vw,27px);line-height:1.55;max-width:900px}
-#about .about-intro .facts{max-width:900px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#about .about-intro .about{max-width:none}
+#about .about-intro .about p{font-size:clamp(20px,2.1vw,27px);line-height:1.55;max-width:1100px}
+#about .about-intro .facts{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}
 #community-section{padding:96px 0 110px}
-#community-section .community-split{max-width:1120px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,7vw,100px);align-items:start}
-#community-section .about-anchor{position:sticky;top:110px;align-self:start}
+#community-section .community-split{width:100%;max-width:none;margin:0 auto;padding:0 clamp(16px,2vw,36px)}
+#community-section .about-anchor{margin-bottom:64px}
 #community-section .about-anchor h2{margin:0 0 24px}
-#community-section .about-anchor p{font-size:clamp(18px,1.7vw,22px);line-height:1.55;margin:0 0 18px;max-width:420px}
+#community-section .about-anchor p{font-size:clamp(18px,1.7vw,22px);line-height:1.55;margin:0 0 18px;max-width:1100px}
 #community-section .about-anchor .anchor-note{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:32px}
 #community-section .community-list h2{margin:0 0 24px}
 #community-section .community-list .cm-i{padding:22px 0;margin:0;border-bottom:1px solid var(--line)}
@@ -71,16 +71,31 @@ h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 .proj p{margin:0 0 12px}
 dl.d{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 20px;margin:20px 0 0;font-size:15px}
 dl.d dt{color:var(--muted)}dl.d dd{margin:0}
-.feat{margin-bottom:56px;max-width:820px}
+.feat{margin-bottom:56px}
 .projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px 24px}
 .projs .proj p{font-size:15px;color:var(--muted)}
+.project-meta{margin:0 0 8px!important;color:var(--accent)!important;font-size:11px!important;letter-spacing:.08em;text-transform:uppercase}
+.project-photos{display:flex;gap:8px;margin-top:14px}
+.project-photos img{display:block;width:72px;height:56px;object-fit:cover;border-radius:3px}
+.field-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.field-projects .proj{display:grid;grid-template-rows:auto auto 1fr auto}
+.field-projects .proj h3{font-size:clamp(20px,2.1vw,26px)}
+.field-projects .proj p{font-size:14px;line-height:1.55}
+.field-projects .project-photos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.fire-rings-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,28%);gap:32px;align-items:start}
+.fire-rings-photos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+.fire-rings-photos button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.fire-rings-photos button:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.fire-rings-photos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.placeholder-projects[hidden]{display:none}
 .tools{font-size:13px;color:var(--muted)}
+@media(max-width:760px){.fire-rings-layout{grid-template-columns:1fr}.fire-rings-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.field-projects{grid-template-columns:1fr}}
 
 /* SKILLS + COMMUNITY */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px}
 .skills div{border-top:1px solid var(--text);padding-top:12px}
 .skills p{margin:6px 0 0;font-size:15px}
-.cm{list-style:none;margin:0;padding:0;max-width:820px}
+.cm{list-style:none;margin:0;padding:0}
 .cm li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cm b{font-weight:600}
 .cm span{color:var(--muted);font-size:14px;white-space:nowrap}
@@ -111,7 +126,7 @@ dl.d dt{color:var(--muted)}dl.d dd{margin:0}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .thumb:hover img{transform:scale(1.03)}
 .empty{color:var(--muted);font-size:15px;grid-column:1/-1}
-.contact a{display:block;font-size:clamp(24px,4.5vw,44px);letter-spacing:-.025em;font-weight:500;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);max-width:720px;transition:padding .2s}
+.contact a{display:block;font-size:clamp(24px,4.5vw,44px);letter-spacing:-.025em;font-weight:500;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);transition:padding .2s}
 .contact a:hover{padding-left:12px}
 .contact a::after{content:" ↗";color:var(--muted)}
 .contact p{max-width:560px;color:var(--muted);margin:0 0 20px}
@@ -136,11 +151,11 @@ nav a.on{color:var(--text)}
 .js .rv.in{animation:rv .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
 .scroll{cursor:grab;user-select:none}
 @media(prefers-reduced-motion:reduce){.hero .wrap>*,.js .rv.in{animation:none}.js .rv{opacity:1}nav{transition:none}}
-@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:20px}.hero{padding:80px 0 64px}section{padding:64px 0}.viewer .map{height:320px}nav a{margin-left:14px;font-size:13px}dl.d{grid-template-columns:1fr;gap:2px 0}dl.d dd{margin-bottom:10px}}
-@media(max-width:760px){#about{padding:70px 0 80px}#about .about-intro{padding:0 24px}#about .about-intro .facts{grid-template-columns:1fr}#community-section{padding:70px 0 80px}#community-section .community-split{grid-template-columns:1fr;gap:42px;padding:0 24px}#community-section .about-anchor{position:static}#community-section .community-list h2{margin-bottom:16px}}
+@media(max-width:760px){.hero{padding:80px 0 64px}section{padding:64px 0}.viewer .map{height:320px}nav a{margin-left:14px;font-size:13px}dl.d{grid-template-columns:1fr;gap:2px 0}dl.d dd{margin-bottom:10px}}
+@media(max-width:760px){#about{padding:70px 0 80px}#about .about-intro{padding:0 16px}#about .about-intro .facts{grid-template-columns:1fr}#community-section{padding:70px 0 80px}#community-section .community-split{padding:0 16px}#community-section .about-anchor{margin-bottom:42px}#community-section .community-list h2{margin-bottom:16px}}
 @media(max-width:560px){nav b{display:none}nav .wrap{justify-content:center}nav a:first-child{margin-left:0}.cm li{grid-template-columns:1fr}.cm span{white-space:normal}}
 
-/* JOURNAL DESIGN LAYER: editorial photo-journal style (serif headings, mono labels, route banners) */
+/* SITE DESIGN LAYER */
 :root{--accent:#6E00B3;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Manrope",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 @media(prefers-color-scheme:dark){:root{--accent:#c99bf2}.btn.fill{color:#0f1214!important}}
 body{font-family:var(--sans)}
@@ -155,23 +170,6 @@ nav a.on{color:var(--accent)}nav a{margin-left:20px}
 #bar{background:var(--accent)}
 .facts div,.proj,.skills div{border-top-color:var(--accent)}
 a:hover{color:var(--accent)}
-/* route banners above each section */
-/* journal chapters */
-.chap{margin-bottom:80px;max-width:820px}
-.chap h3{font:500 clamp(30px,4.4vw,48px)/1.05 var(--serif);letter-spacing:-.025em;margin:0 0 8px}
-.chap .meta{font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 20px}
-.chap .txt{font:400 20px/1.7 var(--serif);margin:0 0 8px;max-width:660px}
-.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(200px,30vw,330px);gap:14px;margin:26px 0 30px}
-.shots figure{position:relative;margin:0;overflow:hidden;background:var(--panel);grid-column:span 3}
-.shots figure:nth-child(1){grid-column:span 4}.shots figure:nth-child(2){grid-column:span 2}.shots figure:nth-child(3){grid-column:span 6}
-.shots figure::before{content:attr(data-ph);position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;color:#a0a0a0;font:12px var(--sans)}
-.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .6s}
-.shots figure:hover img{transform:scale(1.04)}
-.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font:12px var(--sans);background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .3s;pointer-events:none}
-.shots figure:hover figcaption{opacity:1}
-@media(max-width:760px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots figure:nth-child(n){grid-column:span 2}.shots figure:nth-child(2){grid-column:span 1}.shots figure:nth-child(1){grid-column:span 2}}
-@media(prefers-reduced-motion:reduce){.shots img,.shots figcaption{transition:none}}
-
 /* GALLERY TAB */
 nav .wrap>div{overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}
 nav .wrap>div::-webkit-scrollbar{display:none}
@@ -196,6 +194,8 @@ nav .wrap>div::-webkit-scrollbar{display:none}
 #xp .stats{display:none}
 #xp .card,#xp .chip,#xp .go,#xp .reset{border-radius:8px}
 /* MAP CAROUSEL */
+#maps>.wrap{max-width:1440px}
+#maps h2{text-align:center}
 .mc{--w:72%;--s:.55;--o:82%;margin:0 0 64px}
 .mc .sub{margin-bottom:18px}
 .mc-description{max-width:820px;margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
@@ -315,7 +315,7 @@ nav .wrap>div::-webkit-scrollbar{display:none}
 </head>
 <body>
 <div id="bar"></div>
-<nav aria-label="Main"><div class="wrap"><b>Jugroop Romesh</b><div><a href="#about">About</a><a href="#skills" id="sk-link">Skills</a><a href="#maps">Maps</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="#community" id="cm-link">Community</a><a href="#photos">Gallery</a><a href="#contact">Contact</a></div></div></nav>
+<nav aria-label="Main"><div class="wrap"><b>Jugroop Romesh</b><div><a href="#about">About</a><a href="#skills" id="sk-link">Skills</a><a href="#maps">Maps</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#community" id="cm-link">Community</a><a href="#photos">Gallery</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
 <span class="eyebrow">GIS &amp; remote sensing portfolio · Mauritius</span>
@@ -450,22 +450,31 @@ nav .wrap>div::-webkit-scrollbar{display:none}
 <section id="projects"><div class="wrap row">
 <h2>Projects</h2>
 <div>
-<!-- FEATURED PROJECT. Replace every [PLACEHOLDER] below. -->
+<!-- Featured project -->
 <article class="proj feat rv">
 <h3>Fire Rings: harmonising MODIS and VIIRS hot spots</h3>
+<div class="fire-rings-layout">
+<div>
 <p>25 years of scattered satellite fire data, harmonised, validated and turned into one honest record.</p>
 <dl class="d">
-<dt>Event</dt><dd>NASA Space Apps Challenge 2026 · Harmonization of MODIS and VIIRS Hot Spots</dd>
+<dt>Event</dt><dd>NASA Space Apps Challenge 2026 · Harmonization of MODIS and VIIRS Hot Spots · First place, Port Louis</dd>
 <dt>Problem</dt><dd>MODIS is being replaced by VIIRS, and joining the two creates false jumps in fire records (for example +294% in Madagascar after 2012), when only the sensor changed.</dd>
 <dt>Data</dt><dd>NASA FIRMS (five satellites), POWER, GIBS and MCD64A1 Burned Area</dd>
 <dt>Method</dt><dd>Mapped fire-days in ~36 km² hexagons, removed non-fire heat sources, calibrated VIIRS to MODIS-equivalent on the 2012 – 2019 overlap, and tested by hiding each year.</dd>
-<dt>Result</dt><dd>False jump removed (Punjab from 199% to 3.1%), fake alerts cut from 243 to 119, error 1.8 – 9.2% against a target of under 20%.</dd>
+<dt>Result</dt><dd>False jump removed (Punjab from 199% to 3.1%); raw-data review flagged 128 of 243 alerts as likely false, with a separate harmonised alert-count comparison of 243 to 119; error 1.8 – 9.2%.</dd>
 <dt>My role</dt><dd>Research, use cases and application, presentation and pitch.</dd>
 <dt>Team</dt><dd>AR NU PENA TIPTI: Devesh Dhunookdharee, Jugroop Romesh, Murugun Sharma, Priyan Ramroop</dd>
 </dl>
+<p>Fire Rings maps seasonal activity across nine regions against a 20-year baseline. Its Fire Watch agent checks alerts using detection times, NASA burned-area maps and hourly NOAA GOES observations; the project also provides open data and a free API updated daily. The team has submitted it for global judging.</p>
+</div>
+<div class="project-photos fire-rings-photos">
+<button type="button" aria-label="Enlarge Fire Rings team award photo"><img src="gallery/nasa-space-apps-team-award.jpg" alt="Fire Rings teammates at the NASA Space Apps awards"></button>
+<button type="button" aria-label="Enlarge Fire Rings presentation photo"><img src="gallery/nasa-space-apps-presentation.jpg" alt="Fire Rings team presenting at the Rajiv Gandhi Science Centre"></button>
+</div>
+</div>
 </article>
 
-<div class="projs">
+<div class="projs placeholder-projects" hidden>
 <!-- Duplicate an <article class="proj rv"> block to add a project. Keep the same structure. -->
 <article class="proj rv">
 <h3>Mauritius land cover map</h3>
@@ -486,54 +495,33 @@ nav .wrap>div::-webkit-scrollbar{display:none}
 <p class="tools">[PLACEHOLDER: tools]</p>
 </article>
 </div>
+<p class="sub">Field projects &amp; outreach</p>
+<div class="projs field-projects">
+<article class="proj rv">
+<h3>World Clean Up Day</h3>
+<p class="project-meta">September 2026 · Mauritius</p>
+<p>Joined clean-ups with UoM Science Society and Rotaract in Bras d’Eau and Roches Noires, with Ble-Ver near SSR National Hospital, and at Île d’Ambre with Greenpeace Africa and youth and community partners. At the islet, we filled about 80 bags with waste including footwear, bottles, fishing nets and crates.</p>
+<div class="project-photos"><img src="gallery/ile-d-ambre-team.jpg" alt="Volunteers at the Île d’Ambre clean-up"></div>
+</article>
+<article class="proj rv">
+<h3>Marine life in the classroom</h3>
+<p class="project-meta">September 2026 · Westcoast International Secondary School</p>
+<p>Joined Coral Garden Conservation’s Sustainable September workshop for Grade 8 students. We explored marine ecosystems and threats, viewed underwater footage from VMCAs using Aqua VR, and discussed conservation with the Mauritius Oceanography Institute.</p>
+<div class="project-photos"><img src="gallery/west-coast-coral-presentation.jpg" alt="Coral conservation workshop at Westcoast International Secondary School"></div>
+</article>
+<article class="proj rv">
+<h3>Faith NGO community initiatives</h3>
+<p class="project-meta">Donation drive · Women’s health</p>
+<p>Helped organise procurement for the SDF donation drive supporting people experiencing homelessness ahead of winter. I also worked on a women’s health project about menopause, including its psychological effects.</p>
+<div class="project-photos"><img src="gallery/faith-community-group.jpg" alt="Faith NGO community group"></div>
+</article>
+<article class="proj rv">
+<h3>National Youth Parliament 2026</h3>
+<p class="project-meta">Sergeant at Arms · Three days of training</p>
+<p>Served as Sergeant at Arms after three days of training, helping support debates on AI, food security and SDG 16. Discussions also addressed nepotism, drug overdose, crime and brain drain.</p>
+<div class="project-photos"><img src="gallery/youth-parliament-gathering.jpg" alt="National Youth Parliament group photo"></div>
+</article>
 </div>
-</div></section>
-
-<section id="journal"><div class="wrap row">
-<h2>Journal</h2>
-<div>
-<article class="chap rv">
-<h3>World Clean Up Day recap</h3>
-<p class="meta">September 2026 · Mauritius · Clean-up weekend</p>
-<p class="txt">World Clean Up Day became a full weekend for me: I was invited to join several clean-ups and helped organise some of them. On Saturday morning, the UoM Science Society teamed up with northern <a href="https://www.linkedin.com/company/rotaract-international/" target="_blank" rel="noopener">Rotaract clubs</a> for a beach clean spanning Bras d’Eau and Roches Noires. Later that day, as part of the Ble-Ver initiative, I was invited by the Ministry of Environment to join a clean-up near SSR National Hospital.</p>
-<p class="txt">On Sunday, I joined a clean-up on Île d’Ambre organised by <a href="https://www.linkedin.com/company/greenpeaceafrica/" target="_blank" rel="noopener">Greenpeace Africa</a>, alongside the <a href="https://www.linkedin.com/company/port-louis-regional-youth-council/" target="_blank" rel="noopener">Port-Louis Regional Youth Council</a>, Regional Youth Council of Rempart and <a href="https://www.linkedin.com/school/alueducation/" target="_blank" rel="noopener">The African Leadership University</a>. We filled around 80 bags with rubbish, including toothbrushes, slippers, shoes, bottles, fishing nets and crates. I was disappointed by how much waste had accumulated on such an isolated islet and nature reserve.</p>
-<p class="txt">A clean-up day is a good step, but one day cannot undo years of neglect. Mauritius produces nearly 1.1 kg of waste per person each day while landfill space is running out. More landfill capacity may buy time, but it does not address the consumption behind fast fashion and single-use plastics. Recycling matters, yet it cannot solve the problem alone while plastic imports remain high.</p>
-<p class="txt">The One Health concept reminds us that people, animals and the environment are connected; unmanaged landfills are a health risk, not just an eyesore. Community action such as Rwanda’s Umuganda Day shows another way to bring people together, even if participation is partly enforced. Clean-ups are valuable, but lasting progress also needs awareness, education and shared responsibility. I’m grateful to RYC Port Louis, RYC Rempart, Greenpeace Africa, Rotaract and the Ministry of Environment for every invitation and opportunity to contribute. If we don’t do it, no one will.</p>
-<div class="shots"><figure><img src="gallery/ile-d-ambre-team.jpg" alt="Volunteers gather beneath the trees during the Île d’Ambre clean-up" loading="lazy" onerror="this.remove()"><figcaption>Volunteers at the Île d’Ambre clean-up</figcaption></figure><figure><img src="gallery/ile-d-ambre-lagoon.jpg" alt="A shallow lagoon bordered by mangroves on Île d’Ambre" loading="lazy" onerror="this.remove()"><figcaption>Mangrove-fringed lagoon on Île d’Ambre</figcaption></figure><figure><img src="gallery/ile-d-ambre-cleanup-boat.jpg" alt="Volunteers load collection sacks into a boat during the Île d’Ambre clean-up" loading="lazy" onerror="this.remove()"><figcaption>Collected waste being loaded for transport</figcaption></figure></div>
-</article>
-<article class="chap rv">
-<h3>Bringing marine life into the classroom 🐟🪸</h3>
-<p class="meta">September 2026 · Westcoast International Secondary School, Flic en Flac · Coral Garden Conservation &amp; Mauritius Oceanography Institute</p>
-<p class="txt">As part of Westcoast International Secondary School’s Sustainable September initiative, Coral Garden Conservation was invited to lead an interactive workshop with Grade 8 students. As an Education &amp; Outreach Volunteer, I joined the session to explore Mauritius’ marine and coastal ecosystems, the pressures they face, and the work to protect and restore them.</p>
-<p class="txt">Students also tried Aqua VR, exploring underwater footage filmed within Voluntary Marine Conservation Areas (VMCAs) where Coral Garden Conservation carries out conservation work. They already knew much of the material, but one useful clarification was that Crown-of-Thorns starfish (COTS) are starfish, not sea urchins.</p>
-<p class="txt">The workshop was delivered in collaboration with the Mauritius Oceanography Institute, whose representatives brought technical expertise to the discussions. Thank you to Westcoast International Secondary School, the teaching team and the students for the warm welcome and engagement.</p>
-<div class="shots"><figure><img src="gallery/west-coast-coral-presentation.jpg" alt="Coral Garden Conservation volunteers lead an interactive workshop for Grade 8 students" loading="lazy" onerror="this.remove()"><figcaption>Bringing coral conservation into the classroom</figcaption></figure></div>
-</article>
-<article class="chap rv">
-<h3>Community support and women’s health with Faith NGO</h3>
-<p class="meta">Faith NGO · Community initiatives</p>
-<p class="txt">With Faith NGO, I helped organise the SDF donation drive supporting people experiencing homelessness ahead of winter, including handling procurement. I also worked on a women’s health project that helped women understand their bodies as they transition into menopause, including the psychological effects of this stage. These projects paired practical community support with health education.</p>
-<div class="shots"><figure><img src="gallery/faith-community-group.jpg" alt="Participants gather at a Faith NGO community event" loading="lazy" onerror="this.remove()"><figcaption>Gathering with the Faith NGO community</figcaption></figure><figure><img src="gallery/faith-community-walk.jpg" alt="A group walks together along a city street during a Faith NGO activity" loading="lazy" onerror="this.remove()"><figcaption>Taking part in a community walk</figcaption></figure></div>
-</article>
-<article class="chap rv">
-<h3>NYP 2026 — The National Youth Parliament</h3>
-<p class="meta">National Youth Parliament 2026 · Sergeant at Arms · Three days of training</p>
-<p class="txt">I was fortunate to join this year’s National Youth Parliament. After three days of training, we debated three resolutions touching on AI, food security and SDG 16. I served as Sergeant at Arms. Conditions were less than ideal, but the government side, opposition and clerks all played their part behind the scenes. I wouldn’t have wanted it any other way.</p>
-<p class="txt">Taking part also meant seeing young people criticised online for participating in public life. Every participant was interviewed, as were the Speaker, the Prime Minister and the Leader of the Opposition. I understand frustration with authority, but directing unparliamentary language at teenagers for taking part in a youth parliament is an irony of its own.</p>
-<p class="txt">We were encouraged to avoid controversial topics, but discussions touched on issues people hear about every day: nepotism, drug overdose, crime and brain drain. Phrases like “Le peuple a peur,” “Mo kone enn dimounn” and “La drogue pe fini pays” reflected concerns that cross age, ethnicity and culture.</p>
-<p class="txt">I’m apolitical by nature, but the experience left me thinking about how progress can seem to reset every four years as political direction changes. Lawmaking matters most when it serves the country beyond individual ambitions or a single mandate. Every citizen is affected by decisions in the National Assembly, whether or not they follow politics.</p>
-<p class="txt">“There cannot be daily democracy without daily citizenship.” — Ralph Nader. Thank you to the National Assembly staff, mentors and my peers for a week I won’t forget. As one people, as one nation, in peace, justice and liberty.</p>
-<div class="shots"><figure><img src="gallery/youth-parliament-panel.jpg" alt="Youth Parliament participants and speakers discuss issues together" loading="lazy" onerror="this.remove()"><figcaption>Discussion during the National Youth Parliament</figcaption></figure><figure><img src="gallery/youth-parliament-delegates.jpg" alt="National Youth Parliament participants gather in a corridor" loading="lazy" onerror="this.remove()"><figcaption>Participants between sessions</figcaption></figure><figure><img src="gallery/youth-parliament-gathering.jpg" alt="Youth Parliament participants and guests pose together at a formal event" loading="lazy" onerror="this.remove()"><figcaption>The National Youth Parliament community</figcaption></figure></div>
-</article>
-<article class="chap rv">
-<h3>Fire Rings: first place at NASA Space Apps</h3>
-<p class="meta">NASA Space Apps Challenge 2026 · First place, Port Louis · AR NU PENA TIPTI</p>
-<p class="txt">NASA’s fire record spans two satellite systems: MODIS, which has observed fires since 2000, and VIIRS, which began in 2012. Because the sensors detect fire differently, joining their data without harmonisation can create a false jump in activity. In Punjab, the raw record appeared to rise by 199% in 2012, even though only the sensor had changed. With MODIS being decommissioned, making its long record comparable with VIIRS matters. Our team built Fire Rings for the “Harmonization of MODIS and VIIRS Hot Spots” challenge to bridge the two records.</p>
-<p class="txt">We calibrated the higher-resolution VIIRS observations to a MODIS-equivalent scale. In validation years the method had not seen, the error was 1.8–9.2%, and the 2012 jump disappeared. The raw-data analysis identified 128 of 243 alerts since 2012 as likely false alarms; separately, our harmonised alert-count comparison went from 243 to 119. Fire Rings builds a harmonised record from 2001 to the present, maps seasonal burning across nine regions including Mauritius, checks each month against a 20-year baseline, and uses Fire Watch to assess alerts with detection times, NASA burned-area maps and hourly NOAA GOES observations. It also provides open data and a free API, updated daily, so researchers and agencies can check and build on the record.</p>
-<p class="txt">We built the project with Python (DuckDB, Polars, scikit-learn and H3), React, TypeScript, MapLibre and D3, with deployment on Vercel and GitHub Actions. Winning first place at the NASA Space Apps Challenge 2026 in Port Louis was a proud moment for our team.</p>
-<p class="txt">I’m grateful to my teammates Devesh Dhunookdharee, Roma Rishi Sharma Murugun and Priyan Ramroop; our judges Sophia Cabral, Véronique Couttee-Jenkins, Mahendra Gooroochurn, Hemraj Ramsurrun, Mujahid Emambokus and Jesutomisin Ipinmoye; and our mentors, including Women in Tech Mauritius, Code for Mauritius (founded by Jason Ah Chuen) and Maghanga Mwanjumwa, as well as the organising team. Thank you to the U.S. Embassy Port Louis, American Spaces, the Rajiv Gandhi Science Centre, sponsors Dayforce Mauritius, Emtel, Seiko Epson Corporation, Jacey Computer Systems, Phoenix Beverages, Pizza Hut and Burger King, and to Dushyant Bhuwanee, Alexia Jolicoeur and Vishal Gooroochurn for believing in and supporting me. Fire Rings has been submitted for global judging—fingers crossed.</p>
-<div class="shots"><figure><img src="gallery/nasa-space-apps-team-award.jpg" alt="Fire Rings teammates hold their awards at the NASA Space Apps event" loading="lazy" onerror="this.remove()"><figcaption>Celebrating first place at NASA Space Apps Port Louis 2026</figcaption></figure><figure><img src="gallery/nasa-space-apps-presentation.jpg" alt="A Fire Rings team member presents the project at the Rajiv Gandhi Science Centre" loading="lazy" onerror="this.remove()"><figcaption>Presenting Fire Rings to the judges</figcaption></figure></div>
-</article>
 </div>
 </div></section>
 
@@ -577,7 +565,7 @@ nav .wrap>div::-webkit-scrollbar{display:none}
 </div></section>
 
 <footer><div class="wrap">
-<p>Data sources: NASA FIRMS, NASA POWER, NASA GIBS, NASA MCD64A1, © OpenStreetMap contributors. [PLACEHOLDER: add other sources]</p>
+<p>Data sources: NASA FIRMS, NASA POWER, NASA GIBS, NASA MCD64A1, © OpenStreetMap contributors.</p>
 <p>© 2026 Jugroop Romesh · Mauritius</p>
 </div></footer>
 <aside id="skillbar" class="sidebar" aria-label="Skills">
@@ -599,6 +587,12 @@ nav .wrap>div::-webkit-scrollbar{display:none}
 const lb=document.getElementById('lb');
 lb.onclick=()=>lb.style.display='none';
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.style.display='none'});
+document.querySelectorAll('.fire-rings-photos button').forEach(button=>{
+  button.onclick=()=>{
+    const img=button.querySelector('img'),large=lb.querySelector('img');
+    large.src=img.src;large.alt=img.alt;lb.style.display='flex';
+  };
+});
 
 const PALETTE=['#2b6f8e','#6aa84f','#e0b341','#c4663a','#8d6bb3','#4aa6a0','#b5b5a8','#9c3d54'];
 const RAMP=['#fff7bc','#fee391','#fec44f','#fe9929','#ec7014','#cc4c02','#8c2d04'];
@@ -908,10 +902,6 @@ map.invalidateSize();refresh(false);addEventListener('resize',()=>map.invalidate
 })();
 </script>
 <script>
-/* Journal photos open in the same lightbox as the gallery */
-document.querySelectorAll(".chap figure img").forEach(i=>i.addEventListener("click",()=>{lb.querySelector("img").src=i.src;lb.style.display="flex"}));
-</script>
-<script>
 /* GALLERY: just drop photos into the gallery/ folder next to index.html.
    EASIEST: name them 1.jpg, 2.jpg, 3.jpg ... (jpg, jpeg, png or webp, up to 40). They appear automatically.
    WITH TITLES AND DESCRIPTIONS: also create gallery/gallery.json:
@@ -954,12 +944,9 @@ fetch('gallery/gallery.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(
 })();
 </script>
 <script>
-/* Side tabs.
-   Skills: visible while the About section is on screen.
-   Community: visible after About, until the Journal section is reached.
-   Click a tab (or its link in the nav) to open or close it. Esc closes. */
+/* Skills tab: visible while About is on screen. */
 (function(){
-  const about=document.getElementById('about'),journal=document.getElementById('journal');
+  const about=document.getElementById('about');
   function make(barId,tabId,linkId,target,visible){
     const bar=document.getElementById(barId),tab=document.getElementById(tabId);let auto=false;
     const set=o=>{bar.classList.toggle('open',o);tab.setAttribute('aria-expanded',o)};
@@ -969,7 +956,7 @@ fetch('gallery/gallery.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(
     addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
     return ()=>{const v=visible();bar.classList.toggle('show',v);if(v&&!auto&&innerWidth>=1600){auto=true;set(true)}};
   }
-  const a=()=>about.getBoundingClientRect(),j=()=>journal.getBoundingClientRect();
+  const a=()=>about.getBoundingClientRect();
   const upd=[
     make('skillbar','sk-tab','sk-link',about,()=>a().top<innerHeight*.7&&a().bottom>innerHeight*.3)
   ];
