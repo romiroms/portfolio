@@ -1,5 +1,11 @@
 [
   {
+    "file": "mauritius_viridis.png",
+    "title": "Mauritius Elevation — Viridis",
+    "note": "Copernicus GLO-30 · Python & Blender",
+    "description": "A terrain visualization of Mauritius from 30 m Copernicus GLO-30 elevation data. I processed the elevation data with Python and created the Viridis-colored visualization in Blender."
+  },
+  {
     "file": "Encroachment.png",
     "title": "Wetlands and Built-up Encroachment in North-East Mauritius",
     "note": "December 2026 · QGIS",
